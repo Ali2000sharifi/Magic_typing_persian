@@ -13,13 +13,11 @@
     "education",
     "persian",
     "farsi"
-    
   ],
   "author": "Ali Sharifi",
   "license": "MIT",
   "devDependencies": {
-    "@tauri-apps/cli": "^1.5.14",
-    "@tauri-apps/cli-darwin-arm64": "^2.11.2"
+    "@tauri-apps/cli": "^1.5.14"
   },
   "main": "navigation.js",
   "type": "commonjs"
