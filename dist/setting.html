@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنظیمات - Magic Typing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <script src="https://unpkg.com/typeit@8.7.1/dist/index.umd.js"></script>
+    <script src="navigation.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .settings-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--glass);
+        }
+
+        .section-title {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--glass);
+            padding-bottom: 15px;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+        }
+
+        /* Sound Packages */
+        .sound-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .sound-package {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sound-package::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .sound-package:hover::before {
+            transform: translateX(100%);
+        }
+
+        .sound-package:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .sound-package.active {
+            border-color: var(--ok);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.4);
+            transform: scale(1.02);
+        }
+
+        .package-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--text);
+            margin: 0 auto 20px auto;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* آیکون پیانو سفارشی */
+        .piano-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .piano-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, 
+                    #000 0%, #000 8%, #fff 8%, #fff 16%,
+                    #000 16%, #000 24%, #fff 24%, #fff 32%,
+                    #000 32%, #000 40%, #fff 40%, #fff 48%,
+                    #000 48%, #000 56%, #fff 56%, #fff 64%,
+                    #000 64%, #000 72%, #fff 72%, #fff 80%,
+                    #000 80%, #000 88%, #fff 88%, #fff 96%,
+                    #000 96%, #000 100%
+                );
+            border-radius: 8px;
+        }
+
+        .piano-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, 
+                    transparent 0%, transparent 4%,
+                    #000 4%, #000 6%, transparent 6%, transparent 12%,
+                    #000 12%, #000 14%, transparent 14%, transparent 20%,
+                    #000 20%, #000 22%, transparent 22%, transparent 28%,
+                    #000 28%, #000 30%, transparent 30%, transparent 36%,
+                    #000 36%, #000 38%, transparent 38%, transparent 44%,
+                    #000 44%, #000 46%, transparent 46%, transparent 52%,
+                    #000 52%, #000 54%, transparent 54%, transparent 60%,
+                    #000 60%, #000 62%, transparent 62%, transparent 68%,
+                    #000 68%, #000 70%, transparent 70%, transparent 76%,
+                    #000 76%, #000 78%, transparent 78%, transparent 84%,
+                    #000 84%, #000 86%, transparent 86%, transparent 92%,
+                    #000 92%, #000 94%, transparent 94%, transparent 100%
+                );
+            border-radius: 8px;
+        }
+
+        .sound-package.active .package-icon {
+            background: var(--ok);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .package-name {
+            font-size: 1.4rem;
+            color: var(--text);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .package-description {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .sound-preview {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .preview-btn {
+            background: var(--card);
+            color: var(--text);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .preview-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .preview-btn.correct {
+            border: 1px solid var(--ok);
+        }
+
+        .preview-btn.error {
+            border: 1px solid var(--error);
+        }
+
+        .select-btn {
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .select-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        .sound-package.active .select-btn {
+            background: var(--ok);
+        }
+
+        .sound-package.active .select-btn:hover {
+            background: var(--ok);
+            opacity: 0.8;
+        }
+
+        /* General Settings */
+        .general-settings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .setting-item {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .setting-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .setting-label i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--card);
+            transition: 0.3s;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--text);
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Volume Slider */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .volume-slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 5px;
+            background: var(--card);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: none;
+        }
+
+        .volume-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--ok);
+            color: var(--text);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Tabs System */
+        .tabs-container {
+            margin-bottom: 30px;
+        }
+
+        .tabs-nav {
+            display: flex;
+            background: var(--card);
+            border-radius: 15px;
+            padding: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--glass);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tab-btn:hover {
+            background: var(--glass);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: var(--text);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Select Styles */
+        .theme-select,
+        .font-size-select {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            min-width: 150px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233498db' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .theme-select:hover,
+        .font-size-select:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .theme-select:focus,
+        .font-size-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.6);
+        }
+
+        /* Option Styles */
+        .theme-select option,
+        .font-size-select option {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 10px;
+            font-family: 'Vazir', sans-serif;
+            font-weight: 600;
+        }
+
+        .theme-select option:hover,
+        .font-size-select option:hover {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+        }
+
+        .theme-select option:checked,
+        .font-size-select option:checked {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Theme-specific option styles */
+        .theme-dark .theme-select option,
+        .theme-dark .font-size-select option {
+            background: #2c3e50;
+            color: #ecf0f1;
+        }
+
+        .theme-light .theme-select option,
+        .theme-light .font-size-select option {
+            background: #ffffff;
+            color: #212529;
+        }
+
+        .theme-purple .theme-select option,
+        .theme-purple .font-size-select option {
+            background: #3d1a78;
+            color: #f3e5f5;
+        }
+
+        /* Theme Styles */
+        .theme-dark {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #2ecc71;
+            --background: linear-gradient(135deg, #1a252f, #2c3e50);
+            --card-bg: linear-gradient(135deg, #1a2634, #2c3e50);
+            --text-color: #ecf0f1;
+            --text-muted: #bdc3c7;
+        }
+
+        .theme-light {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --accent-color: #28a745;
+            --background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            --card-bg: linear-gradient(135deg, #ffffff, #f8f9fa);
+            --text-color: #212529;
+            --text-muted: #6c757d;
+        }
+
+        .theme-purple {
+            --primary-color: #ba68c8;
+            --secondary-color: #ab47bc;
+            --accent-color: #66bb6a;
+            --background: linear-gradient(135deg, #2d1b69, #4a2c2a);
+            --card-bg: linear-gradient(135deg, #3d1a78, #6a4c93);
+            --text-color: #f3e5f5;
+            --text-muted: #ce93d8;
+        }
+
+        /* Apply theme variables */
+        body.theme-dark { background: var(--background); color: var(--text-color); }
+        body.theme-light { background: var(--background); color: var(--text-color); }
+        body.theme-purple { background: var(--background); color: var(--text-color); }
+
+        .theme-dark .settings-section,
+        .theme-light .settings-section,
+        .theme-blue .settings-section,
+        .theme-purple .settings-section,
+        .theme-pink .settings-section {
+            background: var(--card-bg);
+        }
+
+        .theme-dark .section-title,
+        .theme-light .section-title,
+        .theme-blue .section-title,
+        .theme-purple .section-title,
+        .theme-pink .section-title {
+            color: var(--primary-color);
+        }
+
+        .theme-dark .package-icon,
+        .theme-light .package-icon,
+        .theme-blue .package-icon,
+        .theme-purple .package-icon,
+        .theme-pink .package-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        /* Font Size Styles */
+        .font-small {
+            font-size: 0.9rem;
+        }
+
+        .font-small .header h1 {
+            font-size: 2rem;
+        }
+
+        .font-small .section-title {
+            font-size: 1.5rem;
+        }
+
+        .font-small .package-name {
+            font-size: 1.2rem;
+        }
+
+        .font-small .package-description {
+            font-size: 0.85rem;
+        }
+
+        .font-medium {
+            font-size: 1rem;
+        }
+
+        .font-large {
+            font-size: 1.1rem;
+        }
+
+        .font-large .header h1 {
+            font-size: 3rem;
+        }
+
+        .font-large .section-title {
+            font-size: 2.2rem;
+        }
+
+        .font-large .package-name {
+            font-size: 1.6rem;
+        }
+
+        .font-large .package-description {
+            font-size: 1.1rem;
+        }
+
+        .font-large .package-icon {
+            width: 100px;
+            height: 100px;
+            font-size: 3rem;
+        }
+
+        .font-large .piano-icon {
+            width: 60px;
+            height: 60px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--glass);
+            text-align: center;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        .modal-body {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .modal-body p {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .modal-btn.confirm {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.cancel {
+            background: var(--glass);
+            color: var(--text);
+            border: 2px solid var(--accent);
+        }
+
+        .modal-btn.cancel:hover {
+            background: var(--accent);
+            color: var(--text);
+            transform: translateY(-2px);
+        }
+
+        /* Control Button Styles */
+        .control-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .control-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .control-btn.danger {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+
+        .control-btn.danger:hover {
+            background: rgba(231, 76, 60, 0.3);
+            color: #fff;
+            border-color: #e74c3c;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(231, 76, 60, 0.4);
+        }
+
+        .control-btn.danger:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sound-packages {
+                grid-template-columns: 1fr;
+            }
+            
+            .general-settings {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+            }
+            
+            .back-btn {
+                position: relative;
+                margin-bottom: 20px;
+                display: block;
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .tab-btn {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .settings-section {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-right"></i> بازگشت به تمرین
+            </button>
+            
+            <h1>
+                <i class="fas fa-cog"></i>
+                تنظیمات
+            </h1>
+            <p>تنظیمات مختلف برنامه</p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="sound">
+                    <i class="fas fa-volume-up"></i>
+                    صدا
+                </button>
+                <button class="tab-btn" data-tab="display">
+                    <i class="fas fa-desktop"></i>
+                    نمایش
+                </button>
+                <button class="tab-btn" data-tab="typing">
+                    <i class="fas fa-keyboard"></i>
+                    تایپ
+                </button>
+                <button class="tab-btn" data-tab="stages">
+                    <i class="fas fa-layer-group"></i>
+                    مراحل
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="soundTab">
+            <!-- Sound Packages Section -->
+            <div class="settings-section">
+                <h2 class="section-title">
+                    <i class="fas fa-volume-up"></i>
+                    پکیج‌های صدا
+                </h2>
+                <div class="sound-packages" id="soundPackages">
+                    <!-- Sound packages will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- General Settings Section -->
+            <div class="settings-section">
+                <h2 class="section-title">
+                    <i class="fas fa-sliders-h"></i>
+                    تنظیمات صدا
+                </h2>
+                <div class="general-settings">
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <i class="fas fa-volume-up"></i>
+                            <span>فعال بودن صدا</span>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="slider"></span>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <i class="fas fa-volume-down"></i>
+                            <span>حجم صدا</span>
+                        </div>
+                        <div class="volume-control">
+                            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+                            <div class="volume-value" id="volumeValue">70</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display Tab -->
+        <div class="tab-content" id="displayTab">
+            <div class="settings-section">
+                <h2 class="section-title">
+                    <i class="fas fa-desktop"></i>
+                    تنظیمات نمایش
+                </h2>
+                <div class="general-settings">
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <i class="fas fa-palette"></i>
+                            <span>تم رنگی</span>
+                        </div>
+                        <select class="theme-select" id="themeSelect">
+                            <option value="dark">تیره</option>
+                            <option value="light">روشن</option>
+                            <option value="purple">بنفش</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Tab -->
+        <div class="tab-content" id="typingTab">
+            <div class="settings-section">
+                <h2 class="section-title">
+                    <i class="fas fa-keyboard"></i>
+                    تنظیمات تایپ
+                </h2>
+                <div class="general-settings">
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <i class="fas fa-font"></i>
+                            <span>اندازه فونت</span>
+                        </div>
+                        <select class="font-size-select">
+                            <option value="small">کوچک</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="large">بزرگ</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stages Tab -->
+        <div class="tab-content" id="stagesTab">
+            <div class="settings-section">
+                <h2 class="section-title">
+                    <i class="fas fa-layer-group"></i>
+                    مدیریت مراحل
+                </h2>
+                <div class="general-settings">
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>شروع از صفر</span>
+                            <small style="display: block; color: var(--muted); margin-top: 5px;">
+                                تمام پیشرفت‌ها، رکوردها و ستاره‌های شما پاک خواهد شد
+                            </small>
+                        </div>
+                        <button class="control-btn danger" id="resetProgressBtn">
+                            <i class="fas fa-redo"></i>
+                            شروع از صفر
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-triangle" style="color: #e74c3c; font-size: 2rem;"></i>
+                <h3>هشدار مهم!</h3>
+            </div>
+            <div class="modal-body">
+                <p>این گزینه باعث می‌شود تمام زحمات و نتایجت پاک شود و از اول شروع کنی.</p>
+                <p><strong>آیا مطمئنی می‌خواهی این کار را بکنی؟</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn confirm" id="confirmReset">
+                    <i class="fas fa-check"></i>
+                    بله، مطمئنم
+                </button>
+                <button class="modal-btn cancel" id="cancelReset">
+                    <i class="fas fa-times"></i>
+                    نه، پشیمون شدم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sound packages data
+        const soundPackages = [
+            {
+                id: 'default',
+                name: 'کلاسیک',
+                description: 'صداهای پیش‌فرض برنامه - ملایم و آرامش‌بخش',
+                icon: 'fas fa-music',
+                correctFreq: [800, 600],
+                errorFreq: [400, 300],
+                correctDuration: 0.1,
+                errorDuration: 0.2
+            },
+            {
+                id: 'mechanical',
+                name: 'لگویی',
+                description: 'صدای چیدن لگو در بازی کامپیوتری - سرگرم‌کننده و جذاب',
+                icon: 'fas fa-cubes',
+                correctFreq: [1200, 800],
+                errorFreq: [600, 400],
+                correctDuration: 0.08,
+                errorDuration: 0.15
+            },
+            {
+                id: 'piano',
+                name: 'پیانو',
+                description: 'نت‌های واقعی پیانو - هر حرف یک نت موسیقی',
+                icon: 'fas fa-music',
+                correctDuration: 0.4,
+                errorDuration: 0.5
+            }
+        ];
+
+        // Current settings
+        let currentSettings = {
+            soundPackage: 'default',
+            soundEnabled: true,
+            volume: 70,
+            theme: 'dark',
+            fontSize: 'medium'
+        };
+
+        // Audio context for sound generation
+        let audioContext;
+
+        // Initialize audio context
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play sound with specific package settings (using main app sound system)
+        function playPackageSound(packageId, isCorrect) {
+            if (!currentSettings.soundEnabled || !audioContext) return;
+            
+            // استفاده از سیستم صدای اصلی برنامه
+            if (window.soundManager) {
+                // ذخیره پکیج فعلی
+                const originalPackage = window.soundManager.currentPackage;
+                // تغییر به پکیج انتخاب شده
+                window.soundManager.currentPackage = packageId;
+                // پخش صدا
+                if (isCorrect) {
+                    window.soundManager.playCorrectSound();
+                } else {
+                    window.soundManager.playErrorSound();
+                }
+                // بازگرداندن پکیج اصلی
+                window.soundManager.currentPackage = originalPackage;
+            } else {
+                // fallback برای زمانی که soundManager در دسترس نیست
+                const package = soundPackages.find(p => p.id === packageId);
+                if (!package) return;
+
+                if (packageId === 'mechanical') {
+                    playTypewriterSound(isCorrect);
+                } else {
+                    playSimpleSound(package, isCorrect);
+                }
+            }
+        }
+
+        // صدای ماشین تایپ برای پیش‌نمایش
+        function playTypewriterSound(isCorrect) {
+            const frequencies = isCorrect ? 
+                [800, 1200, 600] : // صدای درست
+                [400, 600, 300];   // صدای غلط
+            
+            const duration = isCorrect ? 0.08 : 0.12;
+            const volume = (currentSettings.volume / 100) * 0.3;
+            const finalVolume = isCorrect ? volume : volume * 2.0;
+            
+            // ایجاد چندین لایه صدا
+            frequencies.forEach((freq, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                
+                oscillator.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = index === 0 ? 'square' : 'sawtooth';
+                oscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
+                
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(freq, audioContext.currentTime);
+                filter.Q.setValueAtTime(1.5, audioContext.currentTime);
+                
+                const layerVolume = finalVolume * (1 - index * 0.3);
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(layerVolume, audioContext.currentTime + 0.005);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration);
+            });
+        }
+
+        // صدای ساده برای سایر پکیج‌ها
+        function playSimpleSound(package, isCorrect) {
+            const freqs = isCorrect ? package.correctFreq : package.errorFreq;
+            const duration = isCorrect ? package.correctDuration : package.errorDuration;
+            const volume = (currentSettings.volume / 100) * 0.15;
+            const finalVolume = isCorrect ? volume : volume * 2.0;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(freqs[0], audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(freqs[1], audioContext.currentTime + duration);
+            
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(finalVolume, audioContext.currentTime + 0.01);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        // Load settings from localStorage
+        function loadSettings() {
+            const saved = localStorage.getItem('typing_sound_settings');
+            if (saved) {
+                currentSettings = { ...currentSettings, ...JSON.parse(saved) };
+            }
+            
+            // Update UI
+            document.getElementById('soundToggle').checked = currentSettings.soundEnabled;
+            document.getElementById('volumeSlider').value = currentSettings.volume;
+            document.getElementById('volumeValue').textContent = currentSettings.volume;
+            
+            // Update theme
+            applyTheme(currentSettings.theme);
+            document.getElementById('themeSelect').value = currentSettings.theme;
+            
+            // Update font size
+            applyFontSize(currentSettings.fontSize);
+            document.querySelector('.font-size-select').value = currentSettings.fontSize;
+            
+            // Update active package
+            updateActivePackage();
+        }
+
+        // Save settings to localStorage
+        function saveSettings() {
+            localStorage.setItem('typing_sound_settings', JSON.stringify(currentSettings));
+            
+            // Update main app if it exists
+            if (window.opener && window.opener.updateSoundSettings) {
+                window.opener.updateSoundSettings(currentSettings);
+            }
+        }
+
+        // Apply theme
+        function applyTheme(theme) {
+            // Remove all theme classes
+            document.body.classList.remove('theme-dark', 'theme-light', 'theme-purple');
+            
+            // Add new theme class
+            document.body.classList.add(`theme-${theme}`);
+            
+            // Update current settings
+            currentSettings.theme = theme;
+            
+            // Apply theme to main app if it exists
+            if (window.opener && window.opener.applyTheme) {
+                window.opener.applyTheme(theme);
+            }
+        }
+
+        // Apply font size
+        function applyFontSize(size) {
+            const body = document.body;
+            
+            // Remove all font size classes
+            body.classList.remove('font-small', 'font-medium', 'font-large');
+            
+            // Add new font size class
+            body.classList.add(`font-${size}`);
+            
+            // Update current settings
+            currentSettings.fontSize = size;
+        }
+
+        // Update active package display
+        function updateActivePackage() {
+            document.querySelectorAll('.sound-package').forEach(pkg => {
+                pkg.classList.remove('active');
+                const btn = pkg.querySelector('.select-btn');
+                btn.textContent = 'انتخاب پکیج';
+            });
+            
+            const activePackage = document.querySelector(`[data-package="${currentSettings.soundPackage}"]`);
+            if (activePackage) {
+                activePackage.classList.add('active');
+                const btn = activePackage.querySelector('.select-btn');
+                btn.textContent = 'پکیج فعال';
+            }
+        }
+
+        // Render sound packages
+        function renderSoundPackages() {
+            const container = document.getElementById('soundPackages');
+            
+            container.innerHTML = soundPackages.map(package => `
+                <div class="sound-package" data-package="${package.id}">
+                    <div class="package-icon">
+                        ${package.id === 'piano' ? '<div class="piano-icon"></div>' : `<i class="${package.icon}"></i>`}
+                    </div>
+                    <div class="package-name">${package.name}</div>
+                    <div class="package-description">${package.description}</div>
+                    <div class="sound-preview">
+                        <button class="preview-btn correct" onclick="previewSound('${package.id}', true)">
+                            <i class="fas fa-play"></i>
+                            صدای درست
+                        </button>
+                        <button class="preview-btn error" onclick="previewSound('${package.id}', false)">
+                            <i class="fas fa-play"></i>
+                            صدای غلط
+                        </button>
+                    </div>
+                    <button class="select-btn" onclick="selectPackage('${package.id}')">
+                        انتخاب پکیج
+                    </button>
+                </div>
+            `).join('');
+            
+            updateActivePackage();
+        }
+
+        // Preview sound
+        function previewSound(packageId, isCorrect) {
+            initAudioContext();
+            playPackageSound(packageId, isCorrect);
+        }
+
+        // Select sound package
+        function selectPackage(packageId) {
+            currentSettings.soundPackage = packageId;
+            saveSettings();
+            updateActivePackage();
+            showToast(`پکیج "${soundPackages.find(p => p.id === packageId).name}" انتخاب شد`);
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Go back to main app
+        function goBack() {
+            navigateToPage('index.html');
+        }
+
+        // Tab System
+        function switchTab(tabName) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+        }
+
+        // بررسی وضعیت لاگین (اختیاری - فقط برای نمایش اطلاعات کاربر)
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('userData');
+            if (!userData) {
+                // کاربر لاگین نکرده - اما اجازه دسترسی به تنظیمات داده می‌شود
+                return false;
+            }
+            return true;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // بارگذاری تنظیمات بدون نیاز به احراز هویت
+            checkAuthStatus(); // فقط برای بررسی، بدون هدایت اجباری
+            
+            loadSettings();
+            renderSoundPackages();
+            
+            // Tab click handlers
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    switchTab(tabName);
+                });
+            });
+            
+            // Sound toggle
+            document.getElementById('soundToggle').addEventListener('change', function() {
+                currentSettings.soundEnabled = this.checked;
+                saveSettings();
+                showToast(this.checked ? 'صدا فعال شد' : 'صدا غیرفعال شد');
+            });
+            
+            // Volume slider
+            const volumeSlider = document.getElementById('volumeSlider');
+            const volumeValue = document.getElementById('volumeValue');
+            
+            volumeSlider.addEventListener('input', function() {
+                currentSettings.volume = parseInt(this.value);
+                volumeValue.textContent = this.value;
+                saveSettings();
+            });
+            
+            // Theme selector
+            const themeSelect = document.getElementById('themeSelect');
+            themeSelect.addEventListener('change', function() {
+                applyTheme(this.value);
+                saveSettings();
+                showToast(`تم ${this.options[this.selectedIndex].text} اعمال شد`);
+            });
+            
+            // Font size selector
+            const fontSizeSelect = document.querySelector('.font-size-select');
+            fontSizeSelect.addEventListener('change', function() {
+                applyFontSize(this.value);
+                saveSettings();
+                showToast(`اندازه فونت ${this.options[this.selectedIndex].text} اعمال شد`);
+            });
+            
+            // Initialize audio context on first user interaction
+            document.addEventListener('click', initAudioContext, { once: true });
+            
+            // Reset progress functionality
+            const resetProgressBtn = document.getElementById('resetProgressBtn');
+            const confirmModal = document.getElementById('confirmModal');
+            const confirmReset = document.getElementById('confirmReset');
+            const cancelReset = document.getElementById('cancelReset');
+            
+            resetProgressBtn.addEventListener('click', function() {
+                confirmModal.style.display = 'flex';
+            });
+            
+            cancelReset.addEventListener('click', function() {
+                confirmModal.style.display = 'none';
+            });
+            
+            confirmReset.addEventListener('click', function() {
+                // Clear all progress data
+                try {
+                    localStorage.removeItem('typing_trainer_history_v1');
+                    localStorage.removeItem('typing_trainer_state_v1');
+                    localStorage.removeItem('typing_trainer_stars_v1');
+                    localStorage.removeItem('typing_trainer_error_free_rounds_v1');
+                    localStorage.removeItem('userProgress');
+                    localStorage.removeItem('userHistory');
+                    localStorage.removeItem('userStars');
+                    localStorage.removeItem('errorFreeRounds');
+                    
+                    // Reset stage and round to first stage
+                    const resetState = {
+                        currentStage: 0,
+                        currentRound: 0,
+                        stageAccumulatedWrong: 0
+                    };
+                    localStorage.setItem('typing_trainer_state_v1', JSON.stringify(resetState));
+                    
+                } catch(e) {
+                    console.log('Error clearing storage:', e);
+                }
+                
+                confirmModal.style.display = 'none';
+                showToast('تمام پیشرفت‌ها پاک شد. به مرحله اول بازمی‌گردید...');
+                
+                // Redirect to main page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            });
+            
+            // Close modal when clicking outside
+            confirmModal.addEventListener('click', function(e) {
+                if (e.target === confirmModal) {
+                    confirmModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

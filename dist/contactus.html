@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارتباط با من - Magic Typing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <link rel="stylesheet" href="fonts/signature-fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="navigation.js"></script>
+    <style>
+        /* استایل‌های خاص صفحه ارتباط با من */
+        body.contact-page {
+            height: auto !important;
+            min-height: 100vh;
+            overflow: auto !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: var(--bg) !important;
+            color: var(--text);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            z-index: 1000;
+            width: auto;
+            min-width: 120px;
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .contact-intro {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+        
+        .intro-text {
+            font-size: 1.4rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .intro-emoji {
+            font-size: 1.6rem;
+            margin-left: 10px;
+        }
+        
+        .contact-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent);
+        }
+        
+        .contact-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-card .contact-icon {
+            color: #0077b5;
+        }
+        
+        .email-card .contact-icon {
+            color: #ea4335;
+        }
+        
+        .github-card .contact-icon {
+            color: #333;
+        }
+        
+        .theme-dark .github-card .contact-icon {
+            color: #f0f6fc;
+        }
+        
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .contact-description {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        
+        .contact-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .contact-link:hover {
+            background: var(--accent);
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .linkedin-card .contact-link {
+            background: #0077b5;
+        }
+        
+        .email-card .contact-link {
+            background: #ea4335;
+        }
+        
+        .github-card .contact-link {
+            background: #333;
+        }
+
+        [data-theme="dark"] .github-card .contact-link {
+            background: #f0f6fc;
+            color: #24292f;
+        }
+
+        /* Signature Text at Bottom */
+       
+        
+        /* انیمیشن ورود */
+        .contact-card {
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .contact-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .contact-links {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-card {
+                padding: 25px 20px;
+            }
+            
+            .intro-text {
+                font-size: 1.2rem;
+            }
+            
+            .contact-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="contact-page">
+    <div class="container">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-right"></i>
+            بازگشت به مرحله
+        </button>
+        
+        <div class="header">
+            <h1 style="color: var(--text); font-size: 2.5rem; margin-bottom: 10px;">
+                <i class="fas fa-envelope" style="color: var(--accent); margin-left: 15px;"></i>
+                ارتباط با من
+            </h1>
+        </div>
+        
+        <div class="contact-intro">
+            <div class="intro-text">
+                همه چیز با یک بازیگوشی شروع میشه
+                <span class="intro-emoji">😉⭐</span>
+            </div>
+        </div>
+        
+        <div class="contact-links">
+            <div class="contact-card linkedin-card" onclick="openLinkedIn()">
+                <i class="fab fa-linkedin contact-icon"></i>
+                <h3 class="contact-title">لینکدین</h3>
+                <p class="contact-description">
+                    برای ارتباط حرفه‌ای و مشاهده رزومه و پروژه‌های من
+                </p>
+                <a href="https://www.linkedin.com/in/ali-sharifi-7571a7286" target="_blank" class="contact-link">
+                    <i class="fab fa-linkedin" style="margin-left: 8px;"></i>
+                    مشاهده پروفایل
+                </a>
+            </div>
+            
+            <div class="contact-card email-card" onclick="openEmail()">
+                <i class="fas fa-envelope contact-icon"></i>
+                <h3 class="contact-title">ایمیل</h3>
+                <p class="contact-description">
+                    برای ارسال پیام، سوال یا پیشنهاد مستقیم
+                </p>
+                <a href="#" class="contact-link" onclick="event.preventDefault(); openEmail();">
+                    <i class="fas fa-copy" style="margin-left: 8px;"></i>
+                    کپی ایمیل
+                </a>
+            </div>
+            
+            <div class="contact-card github-card" onclick="openGitHub()">
+                <i class="fab fa-github contact-icon"></i>
+                <h3 class="contact-title">گیت‌هاب</h3>
+                <p class="contact-description">
+                    مشاهده کدهای منبع، پروژه‌ها و مشارکت در توسعه
+                </p>
+                <a href="https://github.com/Ali2000sharifi" target="_blank" class="contact-link">
+                    <i class="fab fa-github" style="margin-left: 8px;"></i>
+                    مشاهده پروژه‌ها
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load and apply saved theme
+        function loadThemeSettings() {
+            try {
+                const savedSettings = localStorage.getItem('typing_sound_settings');
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    if (settings.theme) {
+                        document.body.classList.remove('theme-dark', 'theme-light', 'theme-blue', 'theme-purple', 'theme-green');
+                        document.body.classList.add(`theme-${settings.theme}`);
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading theme settings:', e);
+            }
+        }
+
+        // بازگشت به صفحه اصلی
+        function goBack() {
+            navigateToPage('index.html');
+        }
+
+        // باز کردن لینکدین
+        function openLinkedIn() {
+            window.open('https://www.linkedin.com/in/ali-sharifi-7571a7286', '_blank');
+        }
+
+        // کپی کردن ایمیل
+        function openEmail() {
+            const email = 'alibusinesswork97@gmail.com';
+            
+            // کپی کردن ایمیل
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email).then(() => {
+                    showEmailCopiedMessage();
+                }).catch(() => {
+                    fallbackCopyEmail(email);
+                });
+            } else {
+                fallbackCopyEmail(email);
+            }
+        }
+
+        // روش جایگزین برای کپی کردن ایمیل
+        function fallbackCopyEmail(email) {
+            const textArea = document.createElement('textarea');
+            textArea.value = email;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showEmailCopiedMessage();
+            } catch (err) {
+                console.error('خطا در کپی کردن ایمیل:', err);
+                // در صورت عدم موفقیت، ایمیل کلاینت را باز کن
+                window.location.href = 'mailto:alibusinesswork97@gmail.com';
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // نمایش پیام کپی شدن ایمیل
+        function showEmailCopiedMessage() {
+            // حذف پیام قبلی اگر وجود دارد
+            const existingMessage = document.querySelector('.email-copied-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            // ایجاد پیام جدید
+            const message = document.createElement('div');
+            message.className = 'email-copied-message';
+            message.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: var(--accent);
+                    color: white;
+                    padding: 20px 30px;
+                    border-radius: 15px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                    z-index: 10000;
+                    text-align: center;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    animation: fadeInScale 0.3s ease-out;
+                ">
+                    <i class="fas fa-check-circle" style="color: #4CAF50; margin-left: 10px; font-size: 1.3rem;"></i>
+                    ایمیل کپی شد!
+                    <br>
+                    <span style="font-size: 0.9rem; opacity: 0.9; margin-top: 5px; display: block;">
+                        alibusinesswork97@gmail.com
+                    </span>
+                </div>
+            `;
+
+            // اضافه کردن انیمیشن
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInScale {
+                    from {
+                        opacity: 0;
+                        transform: translate(-50%, -50%) scale(0.8);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translate(-50%, -50%) scale(1);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            document.body.appendChild(message);
+
+            // حذف پیام بعد از 3 ثانیه
+            setTimeout(() => {
+                if (message && message.parentNode) {
+                    message.style.animation = 'fadeInScale 0.3s ease-out reverse';
+                    setTimeout(() => {
+                        if (message && message.parentNode) {
+                            message.remove();
+                        }
+                        if (style && style.parentNode) {
+                            style.remove();
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        // باز کردن گیت‌هاب
+        function openGitHub() {
+            window.open('https://github.com/Ali2000sharifi', '_blank');
+        }
+
+        // اعمال تنظیمات تم هنگام بارگذاری صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemeSettings();
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

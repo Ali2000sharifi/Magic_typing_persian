@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروفایل کاربری - Magic Typing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="navigation.js"></script>
+    <style>
+        /* حل مشکل اسکرول برای صفحه پروفایل */
+        body.profile-page {
+            height: auto !important;
+            min-height: 100vh;
+            overflow: auto !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: var(--bg) !important;
+            color: var(--text);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            z-index: 1000;
+            width: auto;
+            min-width: 120px;
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        /* اطمینان از نمایش صحیح محتوا */
+        .profile-section {
+            margin-bottom: 50px;
+        }
+        
+        /* استایل کانتینر دکمه‌ها */
+        .profile-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        /* استایل مشترک برای همه دکمه‌ها */
+        .profile-buttons button {
+            padding: 15px 30px;
+            margin: 0;
+            border-radius: 10px;
+            font-family: 'Vazir', Tahoma, Arial, sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            border: none;
+            min-width: 180px;
+            width: 200px;
+            height: 50px;
+            flex: 1;
+            max-width: 220px;
+            box-sizing: border-box;
+            vertical-align: top;
+        }
+        
+        /* استایل دکمه ذخیره تغییرات */
+        .save-profile-btn {
+            background: var(--ok);
+            color: var(--text);
+        }
+        
+        .save-profile-btn:hover {
+            background: var(--ok);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+            opacity: 0.8;
+        }
+        
+        /* استایل دکمه لاگ‌آوت */
+        .logout-btn {
+            background: var(--error);
+            color: var(--text);
+        }
+        
+        .logout-btn:hover {
+            background: var(--error);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="profile-page">
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-right"></i> بازگشت به تمرین
+    </button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-user-cog"></i>
+                پروفایل کاربری
+            </h1>
+            <p>مدیریت اطلاعات شخصی و تنظیمات کاربری</p>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-card">
+                <div class="profile-avatar-large">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label>نام کاربری:</label>
+                        <input type="text" id="userNameInput" placeholder="نام خود را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>ایمیل:</label>
+                        <input type="email" id="userEmailInput" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور:</label>
+                        <input type="password" id="userPasswordInput" placeholder="رمز عبور خود را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>سطح فعلی شما:</label>
+                        <div class="current-level-display" id="currentLevelDisplay">
+                            <span class="level-badge">تازه وارد</span>
+                            <p class="level-description">با تکمیل مراحل، سطح شما ارتقا می‌یابد</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>هدف سرعت (WPM):</label>
+                        <input type="number" id="targetWPM" placeholder="40" min="10" max="200">
+                    </div>
+                    <div class="profile-buttons">
+                        <button class="save-profile-btn" id="saveProfile">
+                            <i class="fas fa-save"></i> ذخیره تغییرات
+                        </button>
+                        <button class="logout-btn" id="logoutBtn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> خروج از حساب
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+    <script>
+        // Load and apply saved theme and font size
+        function loadThemeSettings() {
+            try {
+                const savedSettings = localStorage.getItem('typing_sound_settings');
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    
+                    // Apply theme
+                    if (settings.theme) {
+                        document.body.classList.remove('theme-dark', 'theme-light', 'theme-blue', 'theme-purple', 'theme-pink');
+                        document.body.classList.add(`theme-${settings.theme}`);
+                    }
+                    
+                    // Apply font size
+                    if (settings.fontSize) {
+                        document.body.classList.remove('font-small', 'font-medium', 'font-large');
+                        document.body.classList.add(`font-${settings.fontSize}`);
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading theme settings:', e);
+            }
+        }
+
+        // Go back to main app
+        function goBack() {
+            navigateToPage('index.html');
+        }
+
+        // Load profile data
+        function loadProfileData() {
+            try {
+                const userData = JSON.parse(localStorage.getItem('user_profile')) || {};
+                
+                document.getElementById('userNameInput').value = userData.name || '';
+                document.getElementById('userEmailInput').value = userData.email || '';
+                document.getElementById('userPasswordInput').value = '********';
+                document.getElementById('userPasswordInput').disabled = true;
+                document.getElementById('targetWPM').value = userData.targetWPM || 40;
+                
+                // Calculate and display current level
+                if (window.navigation && window.navigation.calculateUserLevel) {
+                    const currentLevel = window.navigation.calculateUserLevel();
+                    const levelBadge = document.querySelector('.level-badge');
+                    if (levelBadge) {
+                        levelBadge.textContent = currentLevel;
+                        
+                        // Update description based on level
+                        const levelDescription = document.querySelector('.level-description');
+                        if (levelDescription) {
+                            const descriptions = {
+                                'تازه وارد': 'شروع خوبی داشتید! با تکمیل مراحل بیشتر پیشرفت کنید',
+                                'پر تلاش': 'عالی! شما در مسیر درستی قرار دارید',
+                                'استاد': 'تبریک! شما همه مراحل عادی را تکمیل کردید',
+                                'استاد بزرگ': 'بی‌نظیر! شما تمام مراحل را با موفقیت پشت سر گذاشتید'
+                            };
+                            levelDescription.textContent = descriptions[currentLevel] || 'با تکمیل مراحل، سطح شما ارتقا می‌یابد';
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading profile data:', e);
+            }
+        }
+
+        // Save profile data
+        function saveProfileData() {
+            try {
+                const userData = {
+                    name: document.getElementById('userNameInput').value,
+                    email: document.getElementById('userEmailInput').value,
+                    password: document.getElementById('userPasswordInput').value,
+                    targetWPM: parseInt(document.getElementById('targetWPM').value) || 40
+                };
+                
+                localStorage.setItem('user_profile', JSON.stringify(userData));
+                
+                // Show success message
+                const saveBtn = document.getElementById('saveProfile');
+                const originalHTML = saveBtn.innerHTML;
+                saveBtn.innerHTML = '<i class="fas fa-check"></i> ذخیره شد!';
+                saveBtn.classList.add('success');
+                
+                setTimeout(() => {
+                    saveBtn.innerHTML = originalHTML;
+                    saveBtn.classList.remove('success');
+                }, 2000);
+            } catch (e) {
+                console.warn('Error saving profile data:', e);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemeSettings();
+            loadProfileData();
+            
+            // Add event listener for save button
+            document.getElementById('saveProfile').addEventListener('click', saveProfileData);
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

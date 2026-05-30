@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Storage</title>
+    <script src="navigation.js"></script>
+</head>
+<body>
+    <h1>پاک کردن حافظه محلی</h1>
+    <button onclick="clearStorage()">پاک کردن localStorage</button>
+    <div id="result"></div>
+
+    <script>
+        function clearStorage() {
+            try {
+                localStorage.clear();
+                document.getElementById('result').innerHTML = '<p style="color: green;">localStorage با موفقیت پاک شد!</p>';
+                console.log('localStorage cleared successfully');
+                
+                // نمایش محتویات localStorage
+                console.log('localStorage contents after clear:', localStorage.length);
+                
+                setTimeout(() => {
+                    navigateToPage('index.html');
+                }, 2000);
+            } catch (e) {
+                document.getElementById('result').innerHTML = '<p style="color: red;">خطا در پاک کردن localStorage: ' + e.message + '</p>';
+                console.error('Error clearing localStorage:', e);
+            }
+        }
+
+        // نمایش محتویات فعلی localStorage
+        window.onload = function() {
+            console.log('Current localStorage contents:');
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+                console.log(key + ':', value);
+            }
+        };
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

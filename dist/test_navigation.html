@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست مسیریابی</title>
+    <style>
+        body {
+            font-family: 'Vazir', Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Vazir', Arial, sans-serif;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .success {
+            color: #4CAF50;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎉 تست مسیریابی موفق!</h1>
+        <div class="success">✅ مسیریابی به درستی کار می‌کند</div>
+        <p>اگر این صفحه را می‌بینید، یعنی مشکل مسیریابی حل شده است.</p>
+        
+        <button onclick="navigateToPage('index.html')">بازگشت به صفحه اصلی</button>
+        <button onclick="navigateToPage('stages.html')">رفتن به مراحل</button>
+        <button onclick="navigateToPage('profile.html')">رفتن به پروفایل</button>
+    </div>
+
+    <script>
+        // تابع مسیریابی برای Electron
+        function navigateToPage(pageName) {
+            console.log('Navigating to:', pageName);
+            if (window.electronAPI && window.electronAPI.navigateTo) {
+                window.electronAPI.navigateTo(pageName).catch(error => {
+                    console.error('Navigation error:', error);
+                    // fallback to window.location.href
+                    window.location.href = pageName;
+                });
+            } else {
+                // fallback for non-electron environments
+                window.location.href = pageName;
+            }
+        }
+        
+        console.log('🚀 صفحه تست مسیریابی بارگذاری شد!');
+        console.log('electronAPI available:', !!window.electronAPI);
+    </script>
+</body>
+</html>

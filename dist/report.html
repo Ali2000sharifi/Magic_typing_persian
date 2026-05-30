@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آمار و گزارش تمرین تایپ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <script src="navigation.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Theme Variables */
+        :root {
+            --bg: linear-gradient(135deg, #1a252f, #2c3e50);
+            --card: linear-gradient(135deg, #1a2634, #2c3e50);
+            --accent: #3498db;
+            --text: #ecf0f1;
+            --muted: #bdc3c7;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #27ae60;
+            --error: #e74c3c;
+            --warning: #f1c40f;
+        }
+
+        .theme-dark {
+            --bg: linear-gradient(135deg, #1a252f, #2c3e50);
+            --card: linear-gradient(135deg, #1a2634, #2c3e50);
+            --accent: #3498db;
+            --text: #ecf0f1;
+            --muted: #bdc3c7;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #27ae60;
+            --error: #e74c3c;
+            --warning: #f1c40f;
+        }
+
+        .theme-light {
+            --bg: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            --card: linear-gradient(135deg, #ffffff, #f8f9fa);
+            --accent: #007bff;
+            --text: #212529;
+            --muted: #6c757d;
+            --glass: rgba(0, 0, 0, 0.1);
+            --ok: #28a745;
+            --error: #dc3545;
+            --warning: #ffc107;
+        }
+
+        .theme-blue {
+            --bg: linear-gradient(135deg, #1e3c72, #2a5298);
+            --card: linear-gradient(135deg, #2c3e50, #34495e);
+            --accent: #4fc3f7;
+            --text: #e3f2fd;
+            --muted: #90caf9;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #4caf50;
+            --error: #f44336;
+            --warning: #ff9800;
+        }
+
+        .theme-purple {
+            --bg: linear-gradient(135deg, #2d1b69, #4a2c2a);
+            --card: linear-gradient(135deg, #3d1a78, #6a4c93);
+            --accent: #ba68c8;
+            --text: #f3e5f5;
+            --muted: #ce93d8;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #8bc34a;
+            --error: #e91e63;
+            --warning: #ff5722;
+        }
+
+        .theme-pink {
+            --bg: linear-gradient(135deg, #2d1b69, #11998e);
+            --card: linear-gradient(135deg, #ff6b9d, #c44569);
+            --accent: #ff6b9d;
+            --text: #fff3e0;
+            --muted: #ffb74d;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #4caf50;
+            --error: #f44336;
+            --warning: #ff9800;
+        }
+
+        body {
+            font-family: 'Vazir', Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Records Section */
+        .records-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--glass);
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border-bottom: 2px solid var(--glass);
+            padding-bottom: 15px;
+        }
+
+        .section-title i {
+            font-size: 2.2rem;
+        }
+
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .record-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .record-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .record-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .record-card.stars .record-icon {
+            background: var(--warning);
+        }
+
+        .record-card.speed .record-icon {
+            background: var(--ok);
+        }
+
+        .record-card.errors .record-icon {
+            background: var(--error);
+        }
+
+        .record-label {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .record-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        .record-detail {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Statistics Section */
+        .statistics-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--glass);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--ok);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--ok);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: var(--text);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--ok);
+            color: var(--text);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .records-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+            }
+            
+            .back-btn {
+                position: relative;
+                margin-bottom: 20px;
+                display: block;
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+            }
+
+            .record-value {
+                font-size: 2rem;
+            }
+
+            .session-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .records-section,
+            .statistics-section {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Font Size Styles */
+        body.font-small {
+            font-size: 14px;
+        }
+
+        body.font-small .header h1 {
+            font-size: 2rem;
+        }
+
+        body.font-small .section-title {
+            font-size: 1.6rem;
+        }
+
+        body.font-small .record-value {
+            font-size: 2rem;
+        }
+
+        body.font-medium {
+            font-size: 16px;
+        }
+
+        body.font-large {
+            font-size: 18px;
+        }
+
+        body.font-large .header h1 {
+            font-size: 3rem;
+        }
+
+        body.font-large .section-title {
+            font-size: 2.5rem;
+        }
+
+        body.font-large .record-value {
+            font-size: 3rem;
+        }
+
+        body.font-large .record-card {
+            padding: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-right"></i> بازگشت به تمرین
+            </button>
+            
+            <h1>
+                <i class="fas fa-chart-line"></i>
+                آمار و گزارش تمرین
+            </h1>
+            <p>نمایش رکوردها و آمار پیشرفت شما</p>
+        </div>
+
+        <!-- Records Section -->
+        <div class="records-section">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                رکوردها
+            </h2>
+            <div class="records-grid">
+                <div class="record-card errors">
+                    <div class="record-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="record-label">کمترین تعداد غلط</div>
+                    <div class="record-value" id="bestMinErrors">—</div>
+                    <div class="record-detail">بهترین عملکرد شما</div>
+                </div>
+
+                <div class="record-card speed">
+                    <div class="record-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="record-label">بیشترین سرعت</div>
+                    <div class="record-value" id="bestWpm">—</div>
+                    <div class="record-detail">WPM (کلمه در دقیقه)</div>
+                </div>
+
+                <div class="record-card stars">
+                    <div class="record-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="record-label">تعداد ستاره‌ها</div>
+                    <div class="record-value" id="starCount">0</div>
+                    <div class="record-detail" id="starsPerStage">—</div>
+                </div>
+
+                <div class="record-card">
+                    <div class="record-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="record-label">مرحله فعلی</div>
+                    <div class="record-value" id="currentStageDisplay">1</div>
+                    <div class="record-detail">از 15 مرحله</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="statistics-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                آمار کلی
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <div class="stat-label">کل جلسات تمرین</div>
+                    <div class="stat-value" id="totalSessions">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-label">کل زمان تمرین</div>
+                    <div class="stat-value" id="totalTime">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="stat-label">میانگین سرعت</div>
+                    <div class="stat-value" id="averageWPM">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="stat-label">دقت تایپ</div>
+                    <div class="stat-value" id="accuracy">0%</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stat-label">کل تایپ‌های صحیح</div>
+                    <div class="stat-value" id="totalCorrect">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="stat-label">کل اشتباهات</div>
+                    <div class="stat-value" id="totalErrors">0</div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // کلیدهای ذخیره‌سازی (همان کلیدهای script.js)
+        const STORAGE_KEY_STATE = 'typing_trainer_state_v1';
+        const STORAGE_KEY_STARS = 'typing_trainer_stars_v1';
+        const STORAGE_KEY_HISTORY = 'typing_trainer_history_v1';
+        const STORAGE_KEY_CURRENT_SESSION = 'typing_trainer_current_session_v1';
+
+        // دریافت داده‌ها از localStorage
+        function getStorageData() {
+            try {
+                const stateData = JSON.parse(localStorage.getItem(STORAGE_KEY_STATE)) || {};
+                const stars = JSON.parse(localStorage.getItem(STORAGE_KEY_STARS)) || {};
+                const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY)) || [];
+                const currentSession = JSON.parse(localStorage.getItem(STORAGE_KEY_CURRENT_SESSION)) || {};
+                
+                return {
+                    currentStage: Number.isInteger(stateData.currentStage) ? stateData.currentStage : 0,
+                    stars: stars,
+                    history: history,
+                    currentSession: currentSession
+                };
+            } catch (e) {
+                console.error('Error reading from storage:', e);
+                return {
+                    currentStage: 0,
+                    stars: {},
+                    history: [],
+                    currentSession: {}
+                };
+            }
+        }
+
+        // محاسبه رکوردها
+        function computeRecords(history) {
+            if (!history || history.length === 0) {
+                return { minWrong: null, bestWpm: null };
+            }
+            
+            let minWrong = Infinity;
+            let bestWpm = 0;
+            
+            history.forEach(record => {
+                if (typeof record.wrong === 'number' && record.wrong < minWrong) {
+                    minWrong = record.wrong;
+                }
+                if (typeof record.wpm === 'number' && record.wpm > bestWpm) {
+                    bestWpm = record.wpm;
+                }
+            });
+            
+            if (minWrong === Infinity) minWrong = null;
+            return {
+                minWrong,
+                bestWpm: bestWpm || null
+            };
+        }
+
+        // محاسبه آمار کلی
+        function computeOverallStats(history) {
+            if (!history || history.length === 0) {
+                return {
+                    totalSessions: 0,
+                    totalTime: 0,
+                    averageWpm: 0,
+                    accuracy: 0,
+                    totalCorrect: 0,
+                    totalErrors: 0
+                };
+            }
+
+            let totalTime = 0;
+            let totalWpm = 0;
+            let totalCorrect = 0;
+            let totalErrors = 0;
+            let validWpmCount = 0;
+
+            history.forEach(record => {
+                if (typeof record.elapsed === 'number') {
+                    totalTime += record.elapsed;
+                }
+                if (typeof record.wpm === 'number' && record.wpm > 0) {
+                    totalWpm += record.wpm;
+                    validWpmCount++;
+                }
+                if (typeof record.correct === 'number') {
+                    totalCorrect += record.correct;
+                }
+                if (typeof record.wrong === 'number') {
+                    totalErrors += record.wrong;
+                }
+            });
+
+            const averageWpm = validWpmCount > 0 ? totalWpm / validWpmCount : 0;
+            const totalChars = totalCorrect + totalErrors;
+            const accuracy = totalChars > 0 ? (totalCorrect / totalChars) * 100 : 0;
+
+            return {
+                totalSessions: history.length,
+                totalTime: Math.round(totalTime),
+                averageWpm: averageWpm,
+                accuracy: accuracy,
+                totalCorrect: totalCorrect,
+                totalErrors: totalErrors
+            };
+        }
+
+        // به‌روزرسانی نمایش
+        function updateDisplay() {
+            const data = getStorageData();
+            const records = computeRecords(data.history);
+            const stats = computeOverallStats(data.history);
+
+            // به‌روزرسانی رکوردها
+            document.getElementById('bestMinErrors').textContent = 
+                records.minWrong === null ? '—' : String(records.minWrong);
+            
+            document.getElementById('bestWpm').textContent = 
+                records.bestWpm === null ? '—' : records.bestWpm.toFixed(1);
+
+            const stageStars = Object.keys(data.stars).map(k => Number(k)).sort((a, b) => a - b);
+            document.getElementById('starCount').textContent = String(stageStars.length);
+            
+            document.getElementById('starsPerStage').textContent = 
+                stageStars.length === 0 ? 'هنوز ستاره‌ای کسب نشده' : 
+                'مراحل: ' + stageStars.map(i => `${i + 1}`).join(', ');
+
+            document.getElementById('currentStageDisplay').textContent = 
+                String(data.currentStage + 1);
+
+            // به‌روزرسانی آمار کلی
+            document.getElementById('totalSessions').textContent = String(stats.totalSessions);
+            document.getElementById('totalTime').textContent = String(stats.totalTime) + ' ثانیه';
+            document.getElementById('averageWPM').textContent = stats.averageWpm.toFixed(1) + ' WPM';
+            document.getElementById('accuracy').textContent = stats.accuracy.toFixed(1) + '%';
+            document.getElementById('totalCorrect').textContent = String(stats.totalCorrect);
+            document.getElementById('totalErrors').textContent = String(stats.totalErrors);
+
+
+        }
+
+        function goBack() {
+            navigateToPage('index.html');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load and apply saved theme and font size
+        function loadThemeSettings() {
+            try {
+                const savedSettings = localStorage.getItem('typing_sound_settings');
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    
+                    // Apply theme
+                    if (settings.theme) {
+                        document.body.classList.remove('theme-dark', 'theme-light', 'theme-blue', 'theme-purple', 'theme-pink');
+                        document.body.classList.add(`theme-${settings.theme}`);
+                    }
+                    
+                    // Apply font size
+                    if (settings.fontSize) {
+                        document.body.classList.remove('font-small', 'font-medium', 'font-large');
+                        document.body.classList.add(`font-${settings.fontSize}`);
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading theme settings:', e);
+            }
+        }
+
+        // بررسی وضعیت لاگین
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('userData');
+            if (!userData) {
+                // کاربر لاگین نکرده - اما اجازه دسترسی به صفحه آمار و گزارش داده می‌شود
+                return false;
+            }
+            return true;
+        }
+
+        // بارگذاری داده‌ها هنگام لود صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            // بررسی احراز هویت - اما اجازه دسترسی به صفحه داده می‌شود
+            checkAuthStatus(); // فقط برای بررسی، بدون هدایت اجباری
+            
+            loadThemeSettings();
+            updateDisplay();
+        });
+
+        // به‌روزرسانی داده‌ها وقتی کاربر به تب برمی‌گردد
+        window.addEventListener('focus', function() {
+            updateDisplay();
+        });
+
+        // به‌روزرسانی خودکار هر 2 ثانیه
+        setInterval(function() {
+            updateDisplay();
+        }, 2000);
+
+        // به‌روزرسانی فوری وقتی صفحه visible می‌شود
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                updateDisplay();
+            }
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>
+

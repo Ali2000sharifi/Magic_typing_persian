@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی‌ها - Magic Typing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="navigation.js"></script>
+    <style>
+        .games-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .games-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .games-header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .games-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .game-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .play-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .play-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .back-btn i {
+            margin-left: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .games-container {
+                padding: 15px;
+            }
+
+            .games-header h1 {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .game-card {
+                padding: 25px;
+            }
+
+            .game-icon {
+                font-size: 3rem;
+            }
+
+            .game-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="navigateToPage('index.html')">
+        <i class="fas fa-arrow-right"></i>
+        بازگشت به تمرین
+    </button>
+
+    <div class="games-container">
+        <div class="games-header">
+            <h1>بازی‌های سرگرم‌کننده</h1>
+            <p>مجموعه‌ای از بازی‌های جذاب برای تفریح و تمرین مهارت‌هایتان</p>
+        </div>
+
+        <div class="games-grid">
+            <div class="game-card" id="ralphGame">
+                <i class="fas fa-hammer game-icon"></i>
+                <div class="game-title">رالف خرابکار</div>
+                <div class="game-description">
+                    در این بازی شما در نقش فیلیکس تعمیرکار، قراره خرابی هایی که رالف به بار می آورد را تعمیر کنید.
+                </div>
+                <a href="game/index.html" class="play-btn">
+                    <i class="fas fa-play"></i>
+                    شروع بازی
+                </a>
+            </div>
+
+            <!-- Placeholder for future games -->
+            <!-- Placeholder for future games -->
+            <div class="game-card" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); opacity: 0.6; cursor: not-allowed;">
+                <i class="fas fa-puzzle-piece game-icon"></i>
+                <div class="game-title">بازی جدید</div>
+                <div class="game-description">
+                    ... بازی‌های جدید و هیجان‌انگیز به زودی اضافه خواهند شد. منتظر بمانید 
+                </div>
+                <button class="play-btn" disabled style="opacity: 0.5;">
+                    <i class="fas fa-clock"></i>
+                    به زودی
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بررسی وضعیت کاربر
+        function getUserStatus() {
+            // اولویت با window.userStatus که در index.html تنظیم شده
+            if (window.userStatus) {
+                if (window.userStatus.isPremium) {
+                    return 'premium';
+                } else if (window.userStatus.isLoggedIn) {
+                    return 'free';
+                } else {
+                    return 'freemium'; // کاربر لاگین نکرده - حالت freemium
+                }
+            }
+            
+            // fallback به localStorage برای سازگاری
+            const userData = localStorage.getItem('userData');
+            if (!userData) {
+                return 'freemium'; // کاربر لاگین نکرده - حالت freemium
+            }
+            
+            try {
+                const user = JSON.parse(userData);
+                return user.isPremium ? 'premium' : 'free';
+            } catch (e) {
+                return 'freemium';
+            }
+        }
+
+        // بررسی دسترسی به بازی‌ها
+        function checkGamesAccess() {
+            const userStatus = getUserStatus();
+            
+            if (userStatus === 'premium') {
+                // کاربر پریمیم - دسترسی کامل
+                return true;
+            } else {
+                // کاربر غیر پریمیم - نمایش پیام محدودیت
+                showAccessDeniedMessage();
+                return false;
+            }
+        }
+
+        // نمایش پیام محدودیت دسترسی
+        function showAccessDeniedMessage() {
+            const container = document.querySelector('.games-container');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; margin: 20px;">
+                    <i class="fas fa-lock" style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;"></i>
+                    <h2 style="margin-bottom: 20px;">دسترسی محدود</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px; line-height: 1.6;">
+                        بازی‌ها فقط برای کاربران پریمیم در دسترس است.<br>
+                        برای دسترسی به این قابلیت، لطفاً وارد حساب پریمیم خود شوید.
+                    </p>
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="navigateToPage('login.html')" style="
+                            background: #27ae60; 
+                            color: white; 
+                            border: none; 
+                            padding: 12px 25px; 
+                            border-radius: 8px; 
+                            font-size: 1rem; 
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        " onmouseover="this.style.background='#2ecc71'" onmouseout="this.style.background='#27ae60'">
+                            <i class="fas fa-sign-in-alt"></i> ورود به حساب پریمیم
+                        </button>
+                        <button onclick="navigateToPage('index.html')" style="
+                            background: transparent; 
+                            color: white; 
+                            border: 2px solid white; 
+                            padding: 12px 25px; 
+                            border-radius: 8px; 
+                            font-size: 1rem; 
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                        " onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">
+                            <i class="fas fa-home"></i> بازگشت به خانه
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // بررسی دسترسی هنگام لود صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkGamesAccess()) {
+                return; // اگر دسترسی نداره، صفحه رو تغییر بده و خروج کن
+            }
+            
+            // اگر دسترسی داره، ادامه عملکرد عادی
+            initializeGamesPage();
+        });
+
+        function initializeGamesPage() {
+            // Add click event to Ralph game card
+            document.getElementById('ralphGame').addEventListener('click', function(e) {
+                if (!e.target.closest('.play-btn')) {
+                    navigateToPage('game/index.html');
+                }
+            });
+
+            // Add some animation on page load
+            const gameCards = document.querySelectorAll('.game-card');
+            gameCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        }
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

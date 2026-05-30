@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به Magic Typing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="navigation.js"></script>
+    <style>
+        /* متغیرهای پیش‌فرض */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --accent-color: #667eea;
+            --border-color: #e1e5e9;
+            --input-bg: #ffffff;
+            --button-text-color: #ffffff;
+            --placeholder-color: #adb5bd;
+            --error-color: #e74c3c;
+            --error-bg: rgba(231, 76, 60, 0.1);
+            --error-border: rgba(231, 76, 60, 0.2);
+            --accent-color-alpha: rgba(102, 126, 234, 0.3);
+        }
+
+        /* تم تاریک */
+        .theme-dark {
+            --bg-color: #061825;
+            --text-color: #e6eef8;
+            --accent-color: #0475b2;
+            --border-color: #1e3a5f;
+            --input-bg: #071427;
+            --button-text-color: #ffffff;
+            --placeholder-color: #9fb0bf;
+            --error-color: #e50426;
+            --error-bg: rgba(229, 4, 38, 0.1);
+            --error-border: rgba(229, 4, 38, 0.2);
+            --accent-color-alpha: rgba(4, 117, 178, 0.3);
+        }
+
+        /* تم روشن */
+        .theme-light {
+            --bg-color: #ffffff;
+            --text-color: #212529;
+            --accent-color: #007bff;
+            --border-color: #dee2e6;
+            --input-bg: #f8f9fa;
+            --button-text-color: #ffffff;
+            --placeholder-color: #6c757d;
+            --error-color: #dc3545;
+            --error-bg: rgba(220, 53, 69, 0.1);
+            --error-border: rgba(220, 53, 69, 0.2);
+            --accent-color-alpha: rgba(0, 123, 255, 0.3);
+        }
+
+        /* تم آبی */
+        .theme-blue {
+            --bg-color: #2a5298;
+            --text-color: #e3f2fd;
+            --accent-color: #4fc3f7;
+            --border-color: #3f6bb3;
+            --input-bg: #1e3c72;
+            --button-text-color: #ffffff;
+            --placeholder-color: #90caf9;
+            --error-color: #f44336;
+            --error-bg: rgba(244, 67, 54, 0.1);
+            --error-border: rgba(244, 67, 54, 0.2);
+            --accent-color-alpha: rgba(79, 195, 247, 0.3);
+        }
+
+        /* تم بنفش */
+        .theme-purple {
+            --bg-color: #4a148c;
+            --text-color: #f3e5f5;
+            --accent-color: #e1bee7;
+            --border-color: #6a1b9a;
+            --input-bg: #3c1361;
+            --button-text-color: #ffffff;
+            --placeholder-color: #ce93d8;
+            --error-color: #f44336;
+            --error-bg: rgba(244, 67, 54, 0.1);
+            --error-border: rgba(244, 67, 54, 0.2);
+            --accent-color-alpha: rgba(225, 190, 231, 0.3);
+        }
+
+        /* تم سبز */
+        .theme-green {
+            --bg-color: #1b5e20;
+            --text-color: #e8f5e8;
+            --accent-color: #81c784;
+            --border-color: #2e7d32;
+            --input-bg: #0d4f14;
+            --button-text-color: #ffffff;
+            --placeholder-color: #a5d6a7;
+            --error-color: #f44336;
+            --error-bg: rgba(244, 67, 54, 0.1);
+            --error-border: rgba(244, 67, 54, 0.2);
+            --accent-color-alpha: rgba(129, 199, 132, 0.3);
+        }
+
+        /* استایل‌های مخصوص صفحه لاگین */
+        .login-page-body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Vazir', sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .login-container {
+            background: var(--bg-color);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .login-container h1 {
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .login-container h1 i {
+            color: var(--accent-color);
+            margin-left: 10px;
+        }
+        
+        .login-form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+        .login-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .login-form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Vazir', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--input-bg);
+            color: var(--text-color);
+            box-sizing: border-box;
+        }
+        
+        .login-form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: var(--bg-color);
+            box-shadow: 0 0 0 3px var(--accent-color-alpha);
+            transform: translateY(-2px);
+        }
+        
+        .login-form-group input::placeholder {
+            color: var(--placeholder-color);
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: var(--accent-color);
+            color: var(--button-text-color);
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'Vazir', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px var(--accent-color-alpha);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-color-alpha);
+            opacity: 0.9;
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-error-message {
+            color: var(--error-color);
+            margin-top: 15px;
+            display: none;
+            font-size: 0.9rem;
+            background: var(--error-bg);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--error-border);
+        }
+        
+        /* انیمیشن ورود */
+        .login-container {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .login-container h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="login-page-body">
+    <div class="login-container">
+        <h1>
+            <i class="fas fa-keyboard"></i>
+            ثبت نام در Magic Typing
+        </h1>
+        <div class="login-form-group">
+            <label for="username">نام کاربری:</label>
+            <input type="text" id="username" placeholder="نام کاربری خود را وارد کنید" required>
+        </div>
+        <div class="login-form-group">
+            <label for="email">ایمیل:</label>
+            <input type="email" id="email" placeholder="ایمیل خود را وارد کنید" required>
+        </div>
+        <div class="login-form-group">
+            <label for="accessCode">کد ورود:</label>
+            <input type="password" id="accessCode" placeholder="کد ورود را وارد کنید" required>
+        </div>
+        <button class="login-btn" id="loginBtn">ثبت نام و ورود</button>
+        
+        <!-- دکمه ورود بدون ثبت‌نام -->
+        <div style="margin-top: 20px; text-align: center;">
+            <p style="color: var(--text-color); margin-bottom: 10px; font-size: 0.9rem;">
+                یا می‌توانید بدون ثبت‌نام تست کنید:
+            </p>
+            <button class="login-btn" id="freemiumBtn" style="background: linear-gradient(135deg, #28a745, #20c997); margin-top: 0;">
+                🎯 تست نرم‌افزار (تا مرحله 4)
+            </button>
+        </div>
+        
+        <p class="login-error-message" id="errorMessage">کد ورود یا اطلاعات نامعتبر است.</p>
+    </div>
+
+    <script>
+        // Load and apply saved theme
+        function loadThemeSettings() {
+            try {
+                const savedSettings = localStorage.getItem('typing_sound_settings');
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    if (settings.theme) {
+                        document.body.classList.remove('theme-dark', 'theme-light', 'theme-blue', 'theme-purple', 'theme-pink');
+                        document.body.classList.add(`theme-${settings.theme}`);
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading theme settings:', e);
+            }
+        }
+
+        // کدهای دسترسی معتبر برنامه
+        const VALID_ACCESS_CODES = [
+            'magic2000typing',
+            'magic2004typing', 
+            'magic2008typing',
+            'magic2020typing',
+            'magic2027tiping'
+        ];
+
+        // تابع validation ایمیل
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // تابع validation نام کاربری
+        function isValidUsername(username) {
+            return username && username.trim().length >= 3;
+        }
+
+        // تابع نمایش پیام خطا
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            // مخفی کردن پیام خطا بعد از 5 ثانیه
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // تابع ورود بدون ثبت‌نام (freemium)
+        function performFreemiumLogin() {
+            console.log('performFreemiumLogin called!');
+            // پاک کردن اطلاعات کاربر قبلی
+            localStorage.removeItem('user_profile');
+            localStorage.removeItem('userData');
+            
+            // تنظیم وضعیت freemium
+            const freemiumProfile = {
+                name: 'کاربر مهمان',
+                email: '',
+                isLoggedIn: false,
+                isPremium: false,
+                isFreemium: true,
+                loginDate: new Date().toISOString()
+            };
+            
+            // ذخیره در localStorage برای سازگاری
+            localStorage.setItem('freemium_mode', 'true');
+            localStorage.setItem('freemiumProfile', JSON.stringify(freemiumProfile));
+            console.log('Freemium profile saved:', freemiumProfile);
+            
+            // هدایت به صفحه اصلی
+            console.log('Redirecting to index.html...');
+            
+            // Multiple navigation strategies for maximum compatibility
+            let navigationAttempted = false;
+            
+            // Strategy 1: Try Electron API if available
+            if (window.electronAPI && window.electronAPI.loadPage) {
+                console.log('Using Electron API for navigation...');
+                navigationAttempted = true;
+                window.electronAPI.loadPage('index.html').then(() => {
+                    console.log('Navigation successful via Electron API');
+                }).catch((error) => {
+                    console.log('Electron API failed, trying fallback:', error);
+                    fallbackNavigation();
+                });
+            }
+            
+            // Strategy 2: If Electron API not available, use fallback immediately
+            if (!navigationAttempted) {
+                fallbackNavigation();
+            }
+            
+            function fallbackNavigation() {
+                console.log('Using fallback navigation methods...');
+                
+                // Method 1: Standard location change
+                try {
+                    navigateToPage('index.html');
+                    console.log('Standard navigation attempted');
+                } catch (e1) {
+                    console.log('Standard navigation failed:', e1);
+                    
+                    // Method 2: Location replace
+                    try {
+                        window.location.replace('index.html');
+                        console.log('Location replace attempted');
+                    } catch (e2) {
+                        console.log('Location replace failed:', e2);
+                        
+                        // Method 3: Force reload with new location
+                        try {
+                            window.location.assign('index.html');
+                            console.log('Location assign attempted');
+                        } catch (e3) {
+                            console.log('Location assign failed:', e3);
+                            
+                            // Method 4: Last resort - manual DOM manipulation
+                            setTimeout(() => {
+                                document.body.innerHTML = '<div style="text-align:center;padding:50px;font-family:Vazir,Arial,sans-serif;">در حال انتقال به صفحه اصلی...<br><a href="index.html">اگر به صورت خودکار منتقل نشدید، اینجا کلیک کنید</a></div>';
+                                setTimeout(() => {
+                                    window.location = 'index.html';
+                                }, 1000);
+                            }, 500);
+                        }
+                    }
+                }
+            }
+        }
+
+        // تابع اصلی لاگین
+        function performLogin() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const accessCode = document.getElementById('accessCode').value.trim();
+
+            // بررسی خالی بودن فیلدها
+            if (!username) {
+                showError('لطفاً نام کاربری خود را وارد کنید');
+                document.getElementById('username').focus();
+                return;
+            }
+
+            if (!email) {
+                showError('لطفاً ایمیل خود را وارد کنید');
+                document.getElementById('email').focus();
+                return;
+            }
+
+            if (!accessCode) {
+                showError('لطفاً کد دسترسی را وارد کنید');
+                document.getElementById('accessCode').focus();
+                return;
+            }
+
+            // بررسی صحت نام کاربری
+            if (!isValidUsername(username)) {
+                showError('نام کاربری باید حداقل 3 کاراکتر باشد');
+                document.getElementById('username').focus();
+                return;
+            }
+
+            // بررسی صحت ایمیل
+            if (!isValidEmail(email)) {
+                showError('لطفاً یک ایمیل معتبر وارد کنید');
+                document.getElementById('email').focus();
+                return;
+            }
+
+            // بررسی کد دسترسی
+            if (!VALID_ACCESS_CODES.includes(accessCode)) {
+                showError('کد ورود نامعتبر است');
+                document.getElementById('accessCode').focus();
+                return;
+            }
+
+            // در صورت موفقیت، ذخیره اطلاعات و هدایت
+            const userProfile = {
+                name: username,
+                email: email,
+                isLoggedIn: true,
+                isPremium: true,
+                loginDate: new Date().toISOString()
+            };
+            
+            // پاک کردن تمام داده‌های freemium قبل از ذخیره premium
+            localStorage.removeItem('freemium_mode');
+            localStorage.removeItem('freemiumProfile');
+            
+            // ذخیره در localStorage
+            localStorage.setItem('user_profile', JSON.stringify(userProfile));
+            localStorage.setItem('userData', JSON.stringify(userProfile)); // برای سازگاری با سیستم احراز هویت
+            
+            console.log('Premium user logged in successfully:', userProfile);
+            
+            // هدایت به صفحه اصلی
+            navigateToPage('index.html');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemeSettings();
+
+            const loginBtn = document.getElementById('loginBtn');
+            const freemiumBtn = document.getElementById('freemiumBtn');
+            const inputs = document.querySelectorAll('input');
+            
+            console.log('freemiumBtn element:', freemiumBtn);
+
+            // اضافه کردن event listener برای دکمه لاگین
+            loginBtn.addEventListener('click', performLogin);
+            
+            // اضافه کردن event listener برای دکمه ورود بدون ثبت‌نام
+            console.log('Adding event listener to freemium button');
+            freemiumBtn.addEventListener('click', performFreemiumLogin);
+
+            // اضافه کردن امکان لاگین با کلید Enter
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performLogin();
+                    }
+                });
+            });
+
+            // مخفی کردن پیام خطا هنگام تایپ
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const errorMessage = document.getElementById('errorMessage');
+                    if (errorMessage.style.display === 'block') {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

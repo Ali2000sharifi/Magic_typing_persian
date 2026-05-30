@@ -1,0 +1,18 @@
+/* Meow Script Font - Local */
+@font-face {
+  font-family: 'Meow Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('MeowScript-Regular.woff2') format('woff2');
+}
+
+/* Merriweather Font - Local */
+@font-face {
+  font-family: 'Merriweather';
+  font-style: normal;
+  font-weight: 300 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('Merriweather-Regular.woff2') format('woff2');
+}

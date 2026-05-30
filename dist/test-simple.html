@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست ساده JavaScript</title>
+    <script src="navigation.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .test-area {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>تست عملکرد JavaScript</h1>
+    
+    <div class="test-area">
+        <h2>تست دکمه‌ها:</h2>
+        <button onclick="testAlert()">تست Alert</button>
+        <button onclick="testConsole()">تست Console</button>
+        <button onclick="testDOM()">تست DOM</button>
+        <button onclick="navigateToPage('index.html')">بازگشت به صفحه اصلی</button>
+    </div>
+    
+    <div class="test-area">
+        <h2>تست نمایش متن:</h2>
+        <p id="testText">متن اولیه</p>
+        <button onclick="changeText()">تغییر متن</button>
+    </div>
+    
+    <div class="test-area">
+        <h2>تست localStorage:</h2>
+        <button onclick="testLocalStorage()">تست localStorage</button>
+        <p id="storageResult">نتیجه localStorage اینجا نمایش داده می‌شود</p>
+    </div>
+
+    <script>
+        console.log('تست فایل بارگذاری شد');
+        
+        function testAlert() {
+            alert('دکمه‌ها کار می‌کنند!');
+        }
+        
+        function testConsole() {
+            console.log('تست console.log موفق بود');
+            alert('پیام در console نوشته شد');
+        }
+        
+        function testDOM() {
+            const element = document.getElementById('testText');
+            if (element) {
+                alert('DOM در دسترس است');
+            } else {
+                alert('مشکل در دسترسی به DOM');
+            }
+        }
+        
+        function changeText() {
+            const element = document.getElementById('testText');
+            if (element) {
+                element.textContent = 'متن تغییر کرد! ' + new Date().toLocaleTimeString();
+            }
+        }
+        
+        function testLocalStorage() {
+            try {
+                localStorage.setItem('test', 'موفق');
+                const result = localStorage.getItem('test');
+                document.getElementById('storageResult').textContent = 'localStorage کار می‌کند: ' + result;
+            } catch (error) {
+                document.getElementById('storageResult').textContent = 'خطا در localStorage: ' + error.message;
+            }
+        }
+        
+        // تست خودکار در بارگذاری
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOMContentLoaded اجرا شد');
+            document.getElementById('storageResult').textContent = 'صفحه بارگذاری شد در: ' + new Date().toLocaleTimeString();
+        });
+    </script>
+</body>
+</html>

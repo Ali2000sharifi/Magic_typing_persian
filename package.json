@@ -1,0 +1,26 @@
+{
+  "name": "magic-typing-trainer",
+  "version": "1.0.0",
+  "description": "Magic Typing Trainer - A Free comprehensive typing training application",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "keywords": [
+    "typing",
+    "trainer",
+    "education",
+    "persian",
+    "farsi"
+    
+  ],
+  "author": "Ali Sharifi",
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.5.14",
+    "@tauri-apps/cli-darwin-arm64": "^2.11.2"
+  },
+  "main": "navigation.js",
+  "type": "commonjs"
+}

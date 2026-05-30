@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دستاوردها - Magic Typing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="navigation.js"></script>
+    <style>
+        /* استایل‌های خاص صفحه دستاوردها */
+        body.achievements-page {
+            height: auto !important;
+            min-height: 100vh;
+            overflow: auto !important;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: var(--bg) !important;
+            color: var(--text);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            z-index: 1000;
+            width: auto;
+            min-width: 120px;
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .achievements-summary {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .session-stats {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .session-stats-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        .session-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .session-stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+        
+        .session-stat-item {
+            background: var(--bg);
+            padding: 25px 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 140px;
+            max-height: 160px;
+        }
+        
+        .session-stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent);
+        }
+        
+        .session-stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+            line-height: 1.2;
+        }
+        
+        .session-stat-label {
+            color: var(--muted);
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.3;
+            text-align: center;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .achievement-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .achievement-card.unlocked {
+            border-color: var(--ok);
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(39, 174, 96, 0.1) 100%);
+        }
+        
+        .achievement-card.locked {
+            opacity: 0.6;
+            border-color: var(--muted);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .achievement-card.unlocked .achievement-icon {
+            color: var(--ok);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .achievement-card.locked .achievement-icon {
+            color: var(--muted);
+        }
+        
+        .achievement-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .achievement-description {
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .achievement-progress {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 15px;
+        }
+        
+        .progress-bar {
+            background: var(--border);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .progress-fill {
+            background: var(--accent);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        
+        .unlock-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--ok);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* تم‌های مختلف */
+        .theme-dark .achievement-card.unlocked {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(39, 174, 96, 0.15) 100%);
+        }
+        
+        .theme-blue .achievement-card.unlocked {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(52, 152, 219, 0.1) 100%);
+        }
+        
+        .theme-purple .achievement-card.unlocked {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(155, 89, 182, 0.1) 100%);
+        }
+        
+        .theme-pink .achievement-card.unlocked {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(233, 30, 99, 0.1) 100%);
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .summary-stats {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="achievements-page">
+    <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-right"></i> بازگشت به تمرین
+    </button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-trophy"></i>
+                دستاوردها
+            </h1>
+            <p>مجموعه دستاوردها و پیشرفت‌های شما در تایپ</p>
+        </div>
+
+        <div class="achievements-summary">
+            <h2>خلاصه پیشرفت</h2>
+            <div class="summary-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalAchievements">0</div>
+                    <div class="stat-label">دستاوردهای بدست آمده</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalStars">0</div>
+                    <div class="stat-label">ستاره‌های کسب شده</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="currentLevel">تازه وارد</div>
+                    <div class="stat-label">سطح فعلی</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="completionRate">0%</div>
+                    <div class="stat-label">درصد تکمیل</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="achievements-grid" id="achievementsGrid">
+            <!-- دستاوردها به صورت داینامیک اضافه می‌شوند -->
+        </div>
+    </div>
+
+    <script>
+        // بارگذاری تنظیمات تم و فونت
+        function loadThemeSettings() {
+            try {
+                const savedSettings = localStorage.getItem('typing_sound_settings');
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    
+                    // اعمال تم
+                    if (settings.theme) {
+                        document.body.classList.remove('theme-dark', 'theme-light', 'theme-blue', 'theme-purple', 'theme-pink');
+                        document.body.classList.add(`theme-${settings.theme}`);
+                    }
+                    
+                    // اعمال اندازه فونت
+                    if (settings.fontSize) {
+                        document.body.classList.remove('font-small', 'font-medium', 'font-large');
+                        document.body.classList.add(`font-${settings.fontSize}`);
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading theme settings:', e);
+            }
+        }
+
+        // بازگشت به صفحه اصلی
+        function goBack() {
+            navigateToPage('index.html');
+        }
+
+        // دریافت اطلاعات ستاره‌ها از localStorage
+        function getStarsData() {
+            try {
+                return JSON.parse(localStorage.getItem('typing_trainer_stars_v1')) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        // دریافت آمار جلسات تمرین
+        function getSessionStats() {
+            try {
+                const historyData = JSON.parse(localStorage.getItem('typing_trainer_history')) || [];
+                const sessions = historyData.length;
+                const totalTime = historyData.reduce((sum, record) => sum + (record.time || 0), 0);
+                const averageWPM = sessions > 0 ? 
+                    Math.round(historyData.reduce((sum, record) => sum + (record.wpm || 0), 0) / sessions) : 0;
+                const accuracy = sessions > 0 ? 
+                    Math.round(historyData.reduce((sum, record) => {
+                        const total = (record.correct || 0) + (record.wrong || 0);
+                        return sum + (total > 0 ? (record.correct || 0) / total * 100 : 0);
+                    }, 0) / sessions) : 0;
+                
+                return { sessions, totalTime, averageWPM, accuracy };
+            } catch (e) {
+                return { sessions: 0, totalTime: 0, averageWPM: 0, accuracy: 0 };
+            }
+        }
+
+        // محاسبه سطح کاربر
+        function calculateUserLevel() {
+            const stars = getStarsData();
+            const completedStages = Object.keys(stars).length;
+            
+            if (completedStages >= 15) {
+                return 'استاد بزرگ';
+            } else if (completedStages >= 10) {
+                return 'استاد';
+            } else if (completedStages >= 5) {
+                return 'پر تلاش';
+            } else {
+                return 'تازه وارد';
+            }
+        }
+
+        // تعریف دستاوردها
+        function getAchievements() {
+            const stars = getStarsData();
+            const completedStages = Object.keys(stars).length;
+            const stats = getSessionStats();
+            const totalStages = 16; // تعداد کل مراحل
+
+            return [
+                // دستاوردهای مبتنی بر مراحل
+                {
+                    id: 'first_steps',
+                    title: 'اولین قدم‌',
+                    description: 'اولین مرحله را با موفقیت تکمیل کن',
+                    icon: '🌟',
+                    unlocked: completedStages >= 1,
+                    progress: Math.min(completedStages, 1),
+                    maxProgress: 1,
+                    category: 'stages'
+                },
+                {
+                    id: 'getting_started',
+                    title: 'پیش به سوی فتح قله',
+                    description: '3 مرحله اول را تکمیل کن',
+                    icon: '🚀',
+                    unlocked: completedStages >= 3,
+                    progress: Math.min(completedStages, 3),
+                    maxProgress: 3,
+                    category: 'stages'
+                },
+                {
+                    id: 'persistent',
+                    title: 'هرکول',
+                    description: '5 مرحله را با موفقیت پشت سر بگذار',
+                    icon: '💪',
+                    unlocked: completedStages >= 5,
+                    progress: Math.min(completedStages, 5),
+                    maxProgress: 5,
+                    category: 'stages'
+                },
+                {
+                    id: 'halfway_hero',
+                    title: 'قهرمان نیمه راه',
+                    description: '8 مرحله را تکمیل کن',
+                    icon: '🏆',
+                    unlocked: completedStages >= 8,
+                    progress: Math.min(completedStages, 8),
+                    maxProgress: 8,
+                    category: 'stages'
+                },
+                {
+                    id: 'master',
+                    title: 'استاد شیفو',
+                    description: '10 مرحله را با موفقیت تکمیل کن',
+                    icon: '👑',
+                    unlocked: completedStages >= 10,
+                    progress: Math.min(completedStages, 10),
+                    maxProgress: 10,
+                    category: 'stages'
+                },
+                {
+                    id: 'almost_there',
+                    title: 'روح آهنین',
+                    description: '13 مرحله را پشت سر بگذار',
+                    icon: '🎯',
+                    unlocked: completedStages >= 13,
+                    progress: Math.min(completedStages, 13),
+                    maxProgress: 13,
+                    category: 'stages'
+                },
+                {
+                    id: 'grand_master',
+                    title: 'استاد بزرگ',
+                    description: 'همه مراحل را با موفقیت تکمیل کن',
+                    icon: '🏅',
+                    unlocked: completedStages >= totalStages,
+                    progress: Math.min(completedStages, totalStages),
+                    maxProgress: totalStages,
+                    category: 'stages'
+                },
+                {
+                    id: 'star_collector',
+                    title: 'جمع‌آور ستاره',
+                    description: '5 ستاره کسب کن',
+                    icon: '⭐',
+                    unlocked: completedStages >= 5,
+                    progress: Math.min(completedStages, 5),
+                    maxProgress: 5,
+                    category: 'stages'
+                },
+                {
+                    id: 'constellation',
+                    title: 'صورت فلکی',
+                    description: '10 ستاره جمع‌آوری کن',
+                    icon: '✨',
+                    unlocked: completedStages >= 10,
+                    progress: Math.min(completedStages, 10),
+                    maxProgress: 10,
+                    category: 'stages'
+                },
+                
+                // دستاوردهای مبتنی بر آمار
+                {
+                    id: 'speed_demon',
+                    title: 'شیطان سرعت',
+                    description: 'میانگین سرعت 40 کلمه در دقیقه کسب کردید',
+                    icon: '⚡',
+                    unlocked: stats.averageWPM >= 40,
+                    progress: Math.min(stats.averageWPM, 40),
+                    maxProgress: 40,
+                    category: 'speed'
+                },
+                {
+                    id: 'accuracy_master',
+                    title: 'تمرکز محض',
+                    description: 'میانگین دقت 95% کسب کردید',
+                    icon: '🎯',
+                    unlocked: stats.accuracy >= 95,
+                    progress: Math.min(stats.accuracy, 95),
+                    maxProgress: 95,
+                    category: 'accuracy'
+                },
+                {
+                    id: 'speed_master',
+                    title: 'شوماخر',
+                    description: 'میانگین سرعت 60 کلمه در دقیقه کسب کردید',
+                    icon: '🏎️',
+                    unlocked: stats.averageWPM >= 60,
+                    progress: Math.min(stats.averageWPM, 60),
+                    maxProgress: 60,
+                    category: 'speed'
+                },
+                {
+                    id: 'perfect_typist',
+                    title: '! انگشتانت میدانند چه بنویسند ',
+                    description: 'میانگین دقت 98% و سرعت 50 کلمه در دقیقه کسب کردید',
+                    icon: '🏅',
+                    unlocked: stats.accuracy >= 98 && stats.averageWPM >= 50,
+                    progress: Math.min((stats.accuracy >= 98 ? 1 : 0) + (stats.averageWPM >= 50 ? 1 : 0), 2),
+                    maxProgress: 2,
+                    category: 'combined'
+                }
+            ];
+        }
+
+        // نمایش دستاوردها
+        function displayAchievements() {
+            const achievements = getAchievements();
+            const grid = document.getElementById('achievementsGrid');
+            
+            grid.innerHTML = achievements.map(achievement => {
+                const progressPercent = (achievement.progress / achievement.maxProgress) * 100;
+                
+                return `
+                    <div class="achievement-card ${achievement.unlocked ? 'unlocked' : 'locked'}">
+                        ${achievement.unlocked ? '<div class="unlock-badge">بدست آمده</div>' : ''}
+                        <div class="achievement-icon">${achievement.icon}</div>
+                        <h3 class="achievement-title">${achievement.title}</h3>
+                        <p class="achievement-description">${achievement.description}</p>
+                        <div class="achievement-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <div class="progress-text">${achievement.progress}/${achievement.maxProgress}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // به‌روزرسانی آمار خلاصه
+        function updateSummaryStats() {
+            const achievements = getAchievements();
+            const stars = getStarsData();
+            const unlockedAchievements = achievements.filter(a => a.unlocked).length;
+            const totalAchievements = achievements.length;
+            const completionRate = Math.round((unlockedAchievements / totalAchievements) * 100);
+            const stats = getSessionStats();
+            
+            document.getElementById('totalAchievements').textContent = `${totalAchievements}/${unlockedAchievements}`;
+            document.getElementById('totalStars').textContent = Object.keys(stars).length;
+            document.getElementById('currentLevel').textContent = calculateUserLevel();
+            document.getElementById('completionRate').textContent = `${completionRate}%`;
+            
+            // اضافه کردن آمار جلسات
+            const summaryContainer = document.querySelector('.summary-stats');
+            const existingSessionStats = summaryContainer.querySelector('.session-stats');
+            if (!existingSessionStats) {
+                const sessionStatsHTML = `
+                    <div class="session-stats">
+                        <div class="session-stats-title">📊 آمار جلسات تمرین</div>
+                        <div class="session-stats-grid">
+                            <div class="session-stat-item">
+                                <span class="session-stat-value">${stats.sessions}</span>
+                                <span class="session-stat-label">جلسات تمرین</span>
+                            </div>
+                            <div class="session-stat-item">
+                                <span class="session-stat-value">${stats.averageWPM}</span>
+                                <span class="session-stat-label">میانگین سرعت (کلمه/دقیقه)</span>
+                            </div>
+                            <div class="session-stat-item">
+                                <span class="session-stat-value">${stats.accuracy}%</span>
+                                <span class="session-stat-label">میانگین دقت</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                summaryContainer.insertAdjacentHTML('beforeend', sessionStatsHTML);
+            }
+        }
+
+        // بررسی دستاوردهای جدید
+        function checkNewAchievements() {
+            const achievements = getAchievements();
+            const previousAchievements = JSON.parse(localStorage.getItem('typing_trainer_unlocked_achievements')) || [];
+            const newUnlockedAchievements = [];
+            
+            achievements.forEach(achievement => {
+                if (achievement.unlocked && !previousAchievements.includes(achievement.id)) {
+                    newUnlockedAchievements.push(achievement);
+                }
+            });
+            
+            // ذخیره دستاوردهای بدست آمده
+            const currentUnlocked = achievements.filter(a => a.unlocked).map(a => a.id);
+            localStorage.setItem('typing_trainer_unlocked_achievements', JSON.stringify(currentUnlocked));
+            
+            return newUnlockedAchievements;
+        }
+
+        // نمایش پیام دستاورد جدید
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.className = 'achievement-notification';
+            notification.innerHTML = `
+                <div class="achievement-notification-content">
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-info">
+                        <h3>دستاورد جدید!</h3>
+                        <h4>${achievement.title}</h4>
+                        <p>${achievement.description}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="close-btn">×</button>
+                </div>
+            `;
+            
+            // اضافه کردن استایل
+            if (!document.querySelector('#achievement-notification-style')) {
+                const style = document.createElement('style');
+                style.id = 'achievement-notification-style';
+                style.textContent = `
+                    .achievement-notification {
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: var(--card-bg);
+                        border: 2px solid var(--primary-color);
+                        border-radius: 12px;
+                        padding: 20px;
+                        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+                        z-index: 10000;
+                        max-width: 350px;
+                        animation: slideInRight 0.5s ease-out;
+                    }
+                    
+                    .achievement-notification-content {
+                        display: flex;
+                        align-items: center;
+                        gap: 15px;
+                        position: relative;
+                    }
+                    
+                    .achievement-notification .achievement-icon {
+                        font-size: 2.5rem;
+                        background: var(--primary-color);
+                        border-radius: 50%;
+                        width: 60px;
+                        height: 60px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                    }
+                    
+                    .achievement-notification .achievement-info h3 {
+                        margin: 0 0 5px 0;
+                        color: var(--primary-color);
+                        font-size: 1rem;
+                        font-weight: bold;
+                    }
+                    
+                    .achievement-notification .achievement-info h4 {
+                        margin: 0 0 5px 0;
+                        color: var(--text-color);
+                        font-size: 1.1rem;
+                    }
+                    
+                    .achievement-notification .achievement-info p {
+                        margin: 0;
+                        color: var(--text-secondary);
+                        font-size: 0.9rem;
+                        line-height: 1.4;
+                    }
+                    
+                    .achievement-notification .close-btn {
+                        position: absolute;
+                        top: -10px;
+                        left: -10px;
+                        background: var(--danger-color);
+                        color: white;
+                        border: none;
+                        border-radius: 50%;
+                        width: 25px;
+                        height: 25px;
+                        cursor: pointer;
+                        font-size: 1rem;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    
+                    @keyframes slideInRight {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // حذف خودکار بعد از 5 ثانیه
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // تابع عمومی برای بررسی و نمایش دستاوردهای جدید (برای استفاده در فایل‌های دیگر)
+        window.checkAndShowNewAchievements = function() {
+            const newAchievements = checkNewAchievements();
+            newAchievements.forEach(achievement => {
+                setTimeout(() => showAchievementNotification(achievement), 500);
+            });
+        };
+
+        // راه‌اندازی صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemeSettings();
+            displayAchievements();
+            updateSummaryStats();
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>

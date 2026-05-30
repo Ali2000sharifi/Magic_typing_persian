@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رالف خرابکار - بازی تایپینگ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../fonts/vazir-local.css">
+    <script src="../navigation.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="game-header">
+            <h1 class="game-title">🔨 رالف خرابکار 🏠</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">امتیاز:</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item highlight-stat">
+                    <span class="stat-label">🏆 بهترین رکورد:</span>
+                    <span class="stat-value" id="currentHighScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">سرعت:</span>
+                    <span class="stat-value" id="wpm">0</span>
+                    <span class="stat-unit">WPM</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">زمان:</span>
+                    <span class="stat-value" id="timer">0:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection -->
+        <div class="difficulty-selection">
+            <h3 class="difficulty-title">🎯 انتخاب سطح سختی</h3>
+            <div class="difficulty-guidance">
+                <p class="guidance-text">
+                    <strong>💡 لطفا با توجه به مراحلی که پیش رفتین سطح خود را انتخاب کنید:</strong><br>
+                    • اگر تا مرحله 8 پیش رفته اید → سطح آسان<br>
+                    • اگر تا مرحله 12 پیش رفته اید → سطح متوسط<br>
+                    • اگر همه مراحل را تکمیل کرده اید → سطح سخت
+                </p>
+            </div>
+            <div class="difficulty-options">
+                <button id="easyBtn" class="difficulty-btn active" data-difficulty="easy">
+                    <span class="difficulty-icon">😊</span>
+                    <span class="difficulty-name">آسان</span>
+                    <span class="difficulty-desc">هر 10 ثانیه</span>
+                </button>
+                <button id="mediumBtn" class="difficulty-btn" data-difficulty="medium">
+                    <span class="difficulty-icon">😐</span>
+                    <span class="difficulty-name">متوسط</span>
+                    <span class="difficulty-desc">هر 5 ثانیه</span>
+                </button>
+                <button id="hardBtn" class="difficulty-btn" data-difficulty="hard">
+                    <span class="difficulty-icon">😤</span>
+                    <span class="difficulty-name">سخت</span>
+                    <span class="difficulty-desc">هر 3 ثانیه</span>
+                </button>
+            </div>
+            <div class="difficulty-confirm">
+                <button id="confirmDifficultyBtn" class="control-btn confirm-btn">✅ تایید انتخاب</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <div class="game-canvas-container hidden">
+            <canvas id="gameCanvas" width="800" height="450"></canvas>
+            
+            <!-- Game UI Overlay -->
+            <div class="game-ui-overlay">
+                <!-- Current Word Display -->
+                <div class="current-word-display">
+                    <div class="word-container">
+                        <span id="currentWord">شروع</span>
+                        <div class="word-progress">
+                            <div class="progress-bar" id="wordProgress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Input -->
+                <div class="typing-area">
+                    <input type="text" id="typingInput" placeholder="کلمه را تایپ کنید..." autocomplete="off" spellcheck="false">
+                    <div class="typing-feedback" id="typingFeedback"></div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Instructions Modal -->
+        <div id="instructionsModal" class="modal hidden">
+            <div class="modal-content instructions-modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">📖 راهنمای بازی</h2>
+                    <button id="closeInstructionsBtn" class="close-modal-btn">✖️</button>
+                </div>
+                <div class="instructions-content">
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🧱</span>
+                        <div class="instruction-text">
+                            <strong>هدف بازی:</strong> آجرهایی که رالف خرابکار می‌شکند را ترمیم کنید
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">⌨️</span>
+                        <div class="instruction-text">
+                            <strong>نحوه بازی:</strong> با تایپ صحیح کلمات نمایش داده شده، آجرها را ترمیم کنید
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">⏱️</span>
+                        <div class="instruction-text">
+                            <strong>سطوح مختلف:</strong> رالف در هر سطح با سرعت متفاوت آجر می‌شکند
+                            <ul class="difficulty-list">
+                                <li><span class="diff-easy">آسان:</span> هر 10 ثانیه یک آجر می‌شکند</li>
+                                <li><span class="diff-medium">متوسط:</span> هر 5 ثانیه یک آجر می‌شکند</li>
+                                <li><span class="diff-hard">سخت:</span> هر 3 ثانیه یک آجر می‌شکند</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🎯</span>
+                        <div class="instruction-text">
+                            <strong>نکته مهم:</strong> به تعداد آجرهای شکسته شده باید کلمه تایپ کنید تا همه آجرها ترمیم شوند
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls hidden">
+            <button id="startBtn" class="control-btn start-btn">🎮 شروع بازی</button>
+            <button id="showInstructionsBtn" class="control-btn instructions-btn">📖 راهنما</button>
+            <button id="pauseBtn" class="control-btn pause-btn" disabled>⏸️ توقف</button>
+            <button id="restartBtn" class="control-btn restart-btn" disabled>🔄 شروع مجدد</button>
+            <button id="backBtn" class="control-btn back-btn">🏠 بازگشت</button>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>🎉 بازی تمام شد!</h2>
+                <div id="newHighScore" class="new-high-score" style="display: none;">
+                    🎉 رکورد جدید! 🎉
+                </div>
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="final-label">امتیاز نهایی:</span>
+                        <span class="final-value" id="finalScore">0</span>
+                    </div>
+                    <div class="final-stat highlight">
+                        <span class="final-label">بهترین رکورد:</span>
+                        <span class="final-value" id="highScore">0</span>
+                        <span class="final-unit">🏆</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-label">سرعت میانگین:</span>
+                        <span class="final-value" id="finalWPM">0</span>
+                        <span class="final-unit">WPM</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-label">زمان کل:</span>
+                        <span class="final-value" id="finalTime">0:00</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-label">دقت:</span>
+                        <span class="final-value" id="finalAccuracy">100</span>
+                        <span class="final-unit">%</span>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="playAgainBtn" class="modal-btn primary">🎮 بازی مجدد</button>
+                    <button id="saveScoreBtn" class="modal-btn secondary">💾 ذخیره رکورد</button>
+                    <button id="closeModalBtn" class="modal-btn">❌ بستن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script src="soundManager.js"></script>
+    <script src="game.js"></script>
+    <script src="ralph.js"></script>
+    <script src="player.js"></script>
+    <script>
+        // Initialize game when page loads
+        window.addEventListener('load', () => {
+            initializeGame();
+        });
+    </script>
+</body>
+</html>

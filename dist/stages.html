@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراحل تمرین تایپ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/vazir-local.css">
+    <script src="navigation.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Theme Variables */
+        :root {
+            --bg: linear-gradient(135deg, #1a252f, #2c3e50);
+            --card: linear-gradient(135deg, #1a2634, #2c3e50);
+            --accent: #3498db;
+            --text: #ecf0f1;
+            --muted: #bdc3c7;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #27ae60;
+            --error: #e74c3c;
+            --warning: #f1c40f;
+        }
+
+        .theme-dark {
+            --bg: linear-gradient(135deg, #1a252f, #2c3e50);
+            --card: linear-gradient(135deg, #1a2634, #2c3e50);
+            --accent: #3498db;
+            --text: #ecf0f1;
+            --muted: #bdc3c7;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #27ae60;
+            --error: #e74c3c;
+            --warning: #f1c40f;
+        }
+
+        .theme-light {
+            --bg: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            --card: linear-gradient(135deg, #ffffff, #f8f9fa);
+            --accent: #007bff;
+            --text: #212529;
+            --muted: #6c757d;
+            --glass: rgba(0, 0, 0, 0.1);
+            --ok: #28a745;
+            --error: #dc3545;
+            --warning: #ffc107;
+        }
+
+        .theme-purple {
+            --bg: linear-gradient(135deg, #2d1b69, #4a2c2a);
+            --card: linear-gradient(135deg, #3d1a78, #6a4c93);
+            --accent: #ba68c8;
+            --text: #f3e5f5;
+            --muted: #ce93d8;
+            --glass: rgba(255, 255, 255, 0.1);
+            --ok: #8bc34a;
+            --error: #e91e63;
+            --warning: #ff5722;
+        }
+
+        body {
+            font-family: 'Vazir', Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            opacity: 0.8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .stages-summary {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .summary-item {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 200px;
+            border: 1px solid var(--glass);
+        }
+
+        .summary-label {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .summary-value {
+            display: block;
+            color: var(--accent);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .stage-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .stage-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .stage-card.current {
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.4);
+            transform: scale(1.02);
+        }
+
+        .stage-card.completed {
+            border-color: var(--ok);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.3);
+        }
+
+        .stage-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: var(--card);
+        }
+
+        .stage-card.locked:hover {
+            transform: none;
+        }
+
+        .stage-star {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+        }
+
+        .stage-star.earned {
+            color: var(--warning);
+            animation: starGlow 2s infinite;
+        }
+
+        .stage-star.not-earned {
+            color: var(--muted);
+        }
+
+        @keyframes starGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--muted);
+            font-size: 1.2rem;
+        }
+
+        .stage-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+        }
+
+        .stage-card.completed .stage-number {
+            background: var(--ok);
+            color: var(--text);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+
+        .stage-card.locked .stage-number {
+            background: var(--muted);
+            box-shadow: 0 10px 30px rgba(127, 140, 141, 0.3);
+        }
+
+        .stage-title {
+            color: var(--text);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stage-description {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .stage-letters {
+            background: var(--accent);
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .stage-card.locked .stage-letters {
+            background: var(--muted);
+            color: var(--text);
+        }
+
+        .stage-status {
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .stage-status.current {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .stage-status.completed {
+            background: var(--ok);
+            color: var(--text);
+        }
+
+        .stage-status.locked {
+            background: var(--muted);
+            color: var(--text);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--ok);
+            color: var(--text);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .stages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stages-summary {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .back-btn {
+                position: relative;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Premium Stages Styles */
+        .premium-stages-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--warning);
+        }
+
+        .premium-title {
+            text-align: center;
+            color: #f1c40f;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .premium-title i {
+            font-size: 2.2rem;
+            animation: starGlow 2s ease-in-out infinite alternate;
+        }
+
+        .premium-stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .premium-stage-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid var(--warning);
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0.7;
+        }
+
+        .premium-stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(241, 196, 15, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .premium-stage-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .premium-stage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border-color: var(--warning);
+        }
+
+        .premium-stage-card.unlocked {
+            border-color: var(--ok);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.4);
+        }
+
+        .premium-stage-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: var(--card);
+        }
+
+        .premium-stage-card.locked:hover {
+            transform: none;
+        }
+
+        .premium-stage-star {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            color: var(--warning);
+        }
+
+        .premium-stage-cost {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--warning);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .premium-stage-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--warning);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(241, 196, 15, 0.3);
+        }
+
+        .premium-stage-card.unlocked .premium-stage-number {
+            background: var(--ok);
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+        }
+
+        .premium-stage-card.locked .premium-stage-number {
+            background: var(--muted);
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(127, 140, 141, 0.3);
+        }
+
+        .premium-stage-title {
+            color: var(--text);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .premium-stage-card.locked .premium-stage-title {
+            color: var(--muted);
+        }
+
+        .premium-stage-description {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .premium-stage-card.locked .premium-stage-description {
+            color: var(--muted);
+        }
+
+        .premium-stage-details {
+            background: var(--glass);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .premium-stage-detail {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            color: var(--text);
+        }
+
+        .premium-stage-detail span:first-child {
+            color: var(--muted);
+        }
+
+        .premium-stage-detail span:last-child {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .premium-stage-status {
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .premium-stage-status.unlocked {
+            background: var(--ok);
+            color: var(--text);
+        }
+
+        .premium-stage-status.locked {
+            background: var(--muted);
+            color: var(--text);
+        }
+
+        .premium-stage-status.insufficient-stars {
+            background: var(--error);
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .premium-stages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .premium-stages-section {
+                margin-top: 30px;
+                padding: 20px;
+            }
+            
+            .premium-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Font Size Styles */
+        body.font-small {
+            font-size: 14px;
+        }
+
+        body.font-small .header h1 {
+            font-size: 2rem;
+        }
+
+        body.font-small .section-title {
+            font-size: 1.5rem;
+        }
+
+        body.font-small .stage-title {
+            font-size: 1.2rem;
+        }
+
+        body.font-medium {
+            font-size: 16px;
+        }
+
+        body.font-large {
+            font-size: 18px;
+        }
+
+        body.font-large .header h1 {
+            font-size: 3rem;
+        }
+
+        body.font-large .section-title {
+            font-size: 2.5rem;
+        }
+
+        body.font-large .stage-title {
+            font-size: 1.6rem;
+        }
+
+        body.font-large .stage-card {
+            padding: 35px;
+        }
+
+        body.font-large .premium-stage-card {
+            padding: 35px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-right"></i> بازگشت به تمرین
+            </button>
+            
+            <h1>مراحل تمرین تایپ</h1>
+            <p>مراحل مختلف یادگیری تایپ ده انگشتی</p>
+        </div>
+
+        <div class="stages-summary">
+            <div class="summary-item">
+                <span class="summary-label">مراحل تکمیل شده</span>
+                <span class="summary-value" id="completedStages">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">ستاره‌های کسب شده</span>
+                <span class="summary-value" id="totalStars">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">مرحله فعلی</span>
+                <span class="summary-value" id="currentStageDisplay">1</span>
+            </div>
+        </div>
+
+        <div class="stages-grid" id="stagesGrid">
+            <!-- مراحل اینجا لود می‌شن -->
+        </div>
+        
+        <!-- Premium Stages Section -->
+        <div class="premium-stages-section">
+            <h2 class="premium-title">
+                <i class="fas fa-star"></i>
+                مراحل ویژه (نیاز به ستاره)
+            </h2>
+            <div class="premium-stages-grid" id="premiumStagesGrid">
+                <!-- Premium stages will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // داده‌های مراحل
+        const STAGES = [
+            ['f', 'j'],
+            ['d', 'k'],
+            ['s', 'l'],
+            ['a', ';'],
+            ['g', 'h'],
+            ['r', 'u'],
+            ['t', 'y'],
+            ['e', 'i'],
+            ['w', 'o'],
+            ['q', 'p'],
+            ['v', 'm'],
+            ['c', ','],
+            ['x', '.'],
+            ['z', '/'],
+            ['b', 'n']
+        ];
+
+        const STAGE_DESCRIPTIONS = [
+            'آموزش حروف ت و ب - انگشتان اشاره',
+            'آموزش حروف d و k - انگشتان اشاره',
+            'آموزش حروف s و l - انگشتان حلقه',
+            'آموزش حروف a و ; - انگشتان کوچک',
+            'آموزش حروف g و h - انگشتان اشاره',
+            'آموزش حروف r و u - انگشتان اشاره',
+            'آموزش حروف t و y - انگشتان اشاره',
+            'آموزش حروف e و i - انگشتان میانی',
+            'آموزش حروف w و o - انگشتان حلقه',
+            'آموزش حروف q و p - انگشتان کوچک',
+            'آموزش حروف v و m - انگشتان اشاره',
+            'آموزش حروف c و , - انگشتان میانی',
+            'آموزش حروف x و . - انگشتان حلقه',
+            'آموزش حروف z و / - انگشتان کوچک',
+            'آموزش حروف b و n - انگشتان اشاره'
+        ];
+
+        // مراحل پولی
+        const PREMIUM_STAGES = [
+            {
+                id: 'premium_1',
+                name: 'Quick Words Challenge',
+                description: 'Type meaningful words in 60 seconds',
+                starCost: 3,
+                timeLimit: 60,
+                difficulty: 'Easy',
+                words: ['hello', 'world', 'computer', 'program', 'typing', 'speed', 'accuracy', 'practice', 'keyboard', 'skill']
+            },
+            {
+                id: 'premium_2', 
+                name: 'Typing Race',
+                description: 'Type complex words in 90 seconds',
+                starCost: 5,
+                timeLimit: 90,
+                difficulty: 'Medium',
+                words: ['programming', 'algorithm', 'database', 'network', 'security', 'intelligent', 'machine', 'learning', 'processing', 'analysis']
+            },
+            {
+                id: 'premium_3',
+                name: 'Professional Test',
+                description: 'Type technical terms in 120 seconds',
+                starCost: 8,
+                timeLimit: 120,
+                difficulty: 'Hard',
+                words: ['artificial intelligence', 'machine learning', 'natural language processing', 'neural network', 'genetic algorithm', 'computer vision', 'signal processing', 'cryptography', 'quantum computing', 'blockchain']
+            },
+            {
+                id: 'premium_4',
+                name: 'Ultimate Challenge',
+                description: 'Type long technical phrases in 180 seconds',
+                starCost: 12,
+                timeLimit: 180,
+                difficulty: 'Expert',
+                words: ['object oriented programming', 'software architecture', 'design patterns', 'unit testing', 'continuous integration', 'microservices', 'containerization', 'kubernetes', 'DevOps', 'CI/CD']
+            }
+        ];
+
+        // کلیدهای ذخیره‌سازی (همان کلیدهای script.js)
+        const STORAGE_KEY_STATE = 'typing_trainer_state_v1';
+        const STORAGE_KEY_STARS = 'typing_trainer_stars_v1';
+        
+        // دریافت داده‌ها از localStorage
+        let currentStage = 0;
+        let stars = {};
+        
+        // تابع برای به‌روزرسانی داده‌ها از localStorage
+        function updateDataFromStorage() {
+            try {
+                // خواندن state
+                const stateData = JSON.parse(localStorage.getItem(STORAGE_KEY_STATE)) || {};
+                currentStage = Number.isInteger(stateData.currentStage) ? stateData.currentStage : 0;
+                
+                // خواندن stars
+                stars = JSON.parse(localStorage.getItem(STORAGE_KEY_STARS)) || {};
+                
+                // console.log('Data updated from storage:', { currentStage, stars });
+            } catch (e) {
+                console.error('Error reading from storage:', e);
+                currentStage = 0;
+                stars = {};
+            }
+        }
+
+        function loadStages() {
+            // همیشه داده‌های جدید رو از localStorage بخون
+            updateDataFromStorage();
+            
+            const stagesGrid = document.getElementById('stagesGrid');
+            const completedStagesEl = document.getElementById('completedStages');
+            const totalStarsEl = document.getElementById('totalStars');
+            const currentStageDisplayEl = document.getElementById('currentStageDisplay');
+
+            // آپدیت آمار
+            completedStagesEl.textContent = currentStage;
+            totalStarsEl.textContent = Object.keys(stars).length;
+            currentStageDisplayEl.textContent = currentStage + 1;
+
+            // تولید کارت‌های مراحل
+            let stageCards = '';
+            
+            // بررسی وضعیت freemium
+            const isFreemium = localStorage.getItem('freemium_mode') === 'true';
+            
+            for (let index = 0; index < STAGES.length; index++) {
+                const stageChars = STAGES[index];
+                const isCompleted = index < currentStage;
+                const isCurrent = index === currentStage;
+                // برای کاربران freemium، مراحل بالاتر از 3 (یعنی مرحله 4 به بعد) قفل هستند
+                const isLocked = index > currentStage || (isFreemium && index > 3);
+                const hasStar = stars[index] === true;
+                
+                const stageDescription = STAGE_DESCRIPTIONS[index];
+                const stageLetters = stageChars.join(' ');
+                
+                let statusClass = '';
+                let statusText = '';
+                let cardClass = '';
+                
+                if (isLocked) {
+                    statusClass = 'locked';
+                    statusText = 'قفل';
+                    cardClass = 'locked';
+                } else if (isCurrent) {
+                    statusClass = 'current';
+                    statusText = 'اینجام';
+                    cardClass = 'current';
+                } else if (isCompleted) {
+                    statusClass = 'completed';
+                    statusText = 'تکمیل';
+                    cardClass = 'completed';
+                }
+                
+                const clickHandler = isLocked ? '' : `onclick="selectStage(${index})"`;
+                
+                stageCards += `
+                    <div class="stage-card ${cardClass}" data-stage="${index}" ${clickHandler}>
+                        ${hasStar ? '<div class="stage-star earned">⭐</div>' : '<div class="stage-star not-earned">☆</div>'}
+                        ${isLocked ? '<div class="lock-icon"><i class="fas fa-lock"></i></div>' : ''}
+                        
+                        <div class="stage-number">${index + 1}</div>
+                        
+                        <h3 class="stage-title">مرحله ${index + 1}</h3>
+                        <p class="stage-description">${stageDescription}</p>
+                        
+                        <div class="stage-letters">${stageLetters}</div>
+                        
+                        <div class="stage-status ${statusClass}">${statusText}</div>
+                    </div>
+                `;
+            }
+            
+            stagesGrid.innerHTML = stageCards;
+            
+            // بارگذاری مراحل پولی
+            loadPremiumStages();
+        }
+
+        function loadPremiumStages() {
+            const premiumStagesGrid = document.getElementById('premiumStagesGrid');
+            if (!premiumStagesGrid) return;
+            
+            const totalStars = Object.keys(stars).length;
+            let premiumCards = '';
+            
+            PREMIUM_STAGES.forEach((stage, index) => {
+                const canUnlock = totalStars >= stage.starCost;
+                const cardClass = canUnlock ? 'unlocked' : 'locked';
+                const statusClass = canUnlock ? 'unlocked' : 'insufficient-stars';
+                const statusText = canUnlock ? 'قابل باز کردن' : 'ستاره کافی نیست';
+                const clickHandler = canUnlock ? `onclick="startPremiumStage('${stage.id}')"` : '';
+                
+                premiumCards += `
+                    <div class="premium-stage-card ${cardClass}" data-stage="${stage.id}" ${clickHandler}>
+                        <div class="premium-stage-star">⭐</div>
+                        <div class="premium-stage-cost">${stage.starCost} ستاره</div>
+                        
+                        <div class="premium-stage-number">${index + 1}</div>
+                        
+                        <h3 class="premium-stage-title">${stage.name}</h3>
+                        <p class="premium-stage-description">${stage.description}</p>
+                        
+                        <div class="premium-stage-details">
+                            <div class="premium-stage-detail">
+                                <span>زمان:</span>
+                                <span>${stage.timeLimit} ثانیه</span>
+                            </div>
+                            <div class="premium-stage-detail">
+                                <span>سختی:</span>
+                                <span>${stage.difficulty}</span>
+                            </div>
+                            <div class="premium-stage-detail">
+                                <span>کلمات:</span>
+                                <span>${stage.words.length}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="premium-stage-status ${statusClass}">${statusText}</div>
+                    </div>
+                `;
+            });
+            
+            premiumStagesGrid.innerHTML = premiumCards;
+        }
+
+        function startPremiumStage(stageId) {
+            // ذخیره مرحله انتخاب شده
+            localStorage.setItem('selectedPremiumStage', stageId);
+            
+            // نمایش پیام
+            showToast(`مرحله ${stageId} انتخاب شد`);
+            
+            // بازگشت به صفحه اصلی بعد از 1 ثانیه
+            setTimeout(() => {
+                navigateToPage('index.html');
+            }, 1000);
+        }
+
+        function selectStage(stageIndex) {
+            // همیشه داده‌های جدید رو از localStorage بخون
+            updateDataFromStorage();
+            
+            // بررسی وضعیت freemium
+            const isFreemium = localStorage.getItem('freemium_mode') === 'true';
+            
+            if (stageIndex <= currentStage) {
+                // اگر کاربر freemium است و مرحله بیشتر از 3 (یعنی مرحله 4 به بعد) است
+                if (isFreemium && stageIndex > 3) {
+                    showToast('در نسخه رایگان فقط تا مرحله 4 قابل دسترسی است');
+                    return;
+                }
+                
+                // ذخیره مرحله انتخاب شده
+                localStorage.setItem('selectedStage', stageIndex);
+                
+                // نمایش پیام
+                showToast(`مرحله ${stageIndex + 1} انتخاب شد`);
+                
+                // بازگشت به صفحه اصلی بعد از 1 ثانیه
+                setTimeout(() => {
+                    navigateToPage('index.html');
+                }, 1000);
+            } else {
+                showToast('این مرحله هنوز قفل است');
+            }
+        }
+
+        function goBack() {
+            navigateToPage('index.html');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        
+        // Load and apply saved theme and font size
+        function loadThemeSettings() {
+            try {
+                const savedSettings = localStorage.getItem('typing_sound_settings');
+                if (savedSettings) {
+                    const settings = JSON.parse(savedSettings);
+                    
+                    // Apply theme
+                    if (settings.theme) {
+                        document.body.classList.remove('theme-dark', 'theme-light', 'theme-blue', 'theme-purple', 'theme-pink');
+                        document.body.classList.add(`theme-${settings.theme}`);
+                    }
+                    
+                    // Apply font size
+                    if (settings.fontSize) {
+                        document.body.classList.remove('font-small', 'font-medium', 'font-large');
+                        document.body.classList.add(`font-${settings.fontSize}`);
+                    }
+                }
+            } catch (e) {
+                console.warn('Error loading theme settings:', e);
+            }
+        }
+        
+        // بررسی وضعیت لاگین
+        function checkAuthStatus() {
+            const userData = localStorage.getItem('userData');
+            if (!userData) {
+                // کاربر لاگین نکرده - اما می‌تواند به عنوان کاربر رایگان ادامه دهد
+                // هیچ هدایتی انجام نمی‌شود
+                return true; // اجازه دسترسی به صفحه stages
+            }
+            return true;
+        }
+
+        // بارگذاری مراحل هنگام لود صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            // بررسی احراز هویت قبل از نمایش محتوا
+            if (!checkAuthStatus()) {
+                return;
+            }
+            
+            loadThemeSettings();
+            loadStages();
+            
+            // اگر URL شامل #premium باشد، به بخش مراحل پولی اسکرول کن
+            if (window.location.hash === '#premium') {
+                setTimeout(() => {
+                    const premiumSection = document.querySelector('.premium-stages-section');
+                    if (premiumSection) {
+                        premiumSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 500);
+            }
+        });
+        
+        // به‌روزرسانی داده‌ها وقتی کاربر به تب برمی‌گرده
+        window.addEventListener('focus', function() {
+            loadStages();
+        });
+        
+        // به‌روزرسانی داده‌ها هر 2 ثانیه
+        setInterval(function() {
+            loadStages();
+        }, 2000);
+        
+        // به‌روزرسانی فوری وقتی صفحه visible می‌شه
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                loadStages();
+            }
+        });
+    </script>
+    <script src="./tauri-events.js"></script>
+    <script src="./tauri-ipc.js"></script>
+</body>
+</html>
